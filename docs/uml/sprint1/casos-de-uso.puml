@@ -1,0 +1,110 @@
+
+@startuml
+title Casa Della Tires - Diagrama de Casos de Uso
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam actorBorderColor #009246
+skinparam usecaseBackgroundColor #F5F5F5
+skinparam usecaseBorderColor #009246
+skinparam ArrowColor #555555
+skinparam rectangleBorderColor #CE2B37
+
+actor "Cliente" as Cliente
+actor "Agente" as Agente
+actor "Empresa" as Empresa
+actor "Banco" as Banco
+
+Empresa --|> Agente
+Banco --|> Agente
+
+rectangle "Casa Della Tires" {
+
+    package "Autenticacao" {
+        usecase "Realizar cadastro" as UC01
+        usecase "Realizar login" as UC02
+        usecase "Encerrar sessao" as UC03
+    }
+
+    package "Gestao de clientes" {
+        usecase "Consultar cadastro" as UC04
+        usecase "Editar cadastro" as UC05
+        usecase "Excluir cadastro" as UC06
+    }
+
+    package "Gestao de automoveis" {
+        usecase "Consultar automoveis" as UC07
+        usecase "Cadastrar automovel" as UC08
+        usecase "Editar automovel" as UC09
+        usecase "Excluir automovel" as UC10
+        usecase "Identificar proprietario" as UC11
+    }
+
+    package "Gestao de pedidos" {
+        usecase "Criar pedido de aluguel" as UC12
+        usecase "Consultar proprios pedidos" as UC13
+        usecase "Editar pedido" as UC14
+        usecase "Cancelar pedido" as UC15
+        usecase "Consultar pedidos pendentes" as UC16
+        usecase "Consultar status do pedido" as UC17
+    }
+
+    package "Avaliacao financeira" {
+        usecase "Avaliar pedido" as UC18
+        usecase "Registrar parecer e justificativa" as UC19
+        usecase "Atualizar status do pedido" as UC20
+        usecase "Confirmar execucao do contrato" as UC21
+    }
+
+    package "Gestao de agentes" {
+        usecase "Registrar agente" as UC22
+    }
+
+    package "Contrato de credito" {
+        usecase "Conceder contrato de credito" as UC23
+    }
+}
+
+Cliente --> UC01
+Cliente --> UC02
+Cliente --> UC03
+Cliente --> UC04
+Cliente --> UC05
+Cliente --> UC06
+Cliente --> UC07
+Cliente --> UC12
+Cliente --> UC13
+Cliente --> UC14
+Cliente --> UC15
+Cliente --> UC17
+
+Agente --> UC02
+Agente --> UC03
+Agente --> UC07
+Agente --> UC08
+Agente --> UC09
+Agente --> UC10
+Agente --> UC16
+Agente --> UC18
+Agente --> UC21
+
+Agente --> UC22
+
+Banco --> UC23
+
+UC08 ..> UC11 : <<include>>
+UC09 ..> UC11 : <<include>>
+UC18 ..> UC19 : <<include>>
+UC18 ..> UC20 : <<include>>
+UC21 ..> UC20 : <<include>>
+UC15 ..> UC20 : <<include>>
+
+note right of UC22
+Cadastro controlado de agentes.
+Nao permite que clientes atribuam
+permissoes financeiras a si mesmos.
+end note
+
+@enduml

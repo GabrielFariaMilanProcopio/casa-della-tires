@@ -1,0 +1,120 @@
+
+@startuml
+title Casa Della Tires - Diagrama de Pacotes
+
+top to bottom direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageBackgroundColor #F8F9FA
+skinparam packageBorderColor #009246
+skinparam ArrowColor #555555
+skinparam databaseBorderColor #CE2B37
+skinparam linetype ortho
+
+package "Casa Della Tires" {
+
+    package "Inicializacao" as Inicializacao {
+        artifact "server.js"
+        artifact "app.js"
+    }
+
+    package "Apresentacao" {
+
+        package "Views" as Views {
+            package "Autenticacao"
+            package "Clientes"
+            package "Agentes"
+            package "Automoveis"
+            package "Pedidos"
+            package "Avaliacoes"
+            package "Contratos"
+            package "Partials"
+        }
+
+        package "Public" as Public {
+            package "CSS"
+            package "JavaScript"
+        }
+    }
+
+    package "Controle" {
+
+        package "Routes" as Routes
+        package "Controllers" as Controllers
+        package "Middlewares" as Middlewares
+        package "Validators" as Validators
+
+    }
+
+    package "Dominio" {
+
+        package "Services" as Services
+        package "Constants" as Constants
+
+    }
+
+    package "Persistencia" {
+
+        package "Models" as Models
+        package "Config" as Config
+
+    }
+
+    package "Testes" as Tests
+}
+
+database "MongoDB" as MongoDB
+
+Inicializacao ..> Config
+Inicializacao ..> Routes
+Inicializacao ..> Middlewares
+Inicializacao ..> Views
+Inicializacao ..> Public
+
+Routes ..> Middlewares
+Routes ..> Validators
+Routes ..> Controllers
+
+Controllers ..> Services
+Controllers ..> Views
+
+Services ..> Models
+Services ..> Constants
+
+Validators ..> Constants
+Middlewares ..> Constants
+
+Models ..> Constants
+Models ..> MongoDB
+
+Config ..> MongoDB
+
+Views ..> Public
+
+Tests ..> Services
+Tests ..> Validators
+Tests ..> Models
+Tests ..> Inicializacao
+
+note right of Services
+    Regras de negocio:
+    - Permissoes sobre pedidos
+    - Limite de vinculos
+    - Avaliacao financeira
+    - Transicoes de status
+    - Contratos de credito
+end note
+
+note right of Views
+    Paginas EJS e componentes
+    visuais reutilizaveis.
+    Sem acesso direto ao banco.
+end note
+
+note right of Models
+    Modelagem e persistencia
+    utilizando Mongoose.
+end note
+
+@enduml

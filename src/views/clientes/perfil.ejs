@@ -1,0 +1,146 @@
+
+<%- include('../partials/head', { titulo: 'Meu cadastro' }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container dashboard">
+
+        <span class="eyebrow">ÁREA DO CLIENTE</span>
+
+        <h1>Meu cadastro</h1>
+
+        <p>Consulte seus dados pessoais e profissionais.</p>
+
+        <%- include('../partials/alertas') %>
+
+        <section class="data-card">
+
+            <h2>Dados pessoais</h2>
+
+            <dl class="data-grid">
+
+                <div>
+                    <dt>Nome completo</dt>
+                    <dd><%= cliente.nome %></dd>
+                </div>
+
+                <div>
+                    <dt>E-mail</dt>
+                    <dd><%= usuario.email %></dd>
+                </div>
+
+                <div>
+                    <dt>CPF</dt>
+                    <dd><%= cliente.cpf %></dd>
+                </div>
+
+                <div>
+                    <dt>RG</dt>
+                    <dd><%= cliente.rg %></dd>
+                </div>
+
+                <div>
+                    <dt>Endereço</dt>
+                    <dd><%= cliente.endereco %></dd>
+                </div>
+
+                <div>
+                    <dt>Profissão</dt>
+                    <dd><%= cliente.profissao %></dd>
+                </div>
+
+            </dl>
+
+        </section>
+
+        <section class="data-card">
+
+            <h2>Vínculos empregatícios</h2>
+
+            <p>
+                <%= cliente.vinculosEmpregaticios.length %>
+                de 3 vínculos cadastrados.
+            </p>
+
+            <% if (cliente.vinculosEmpregaticios.length === 0) { %>
+
+                <p>Nenhum vínculo empregatício cadastrado.</p>
+
+            <% } else { %>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Empregador</th>
+                                <th>Rendimento mensal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% cliente.vinculosEmpregaticios.forEach(vinculo => { %>
+
+                                <tr>
+                                    <td><%= vinculo.empregador %></td>
+
+                                    <td>
+                                        <%= vinculo.rendimento.toLocaleString(
+                                            'pt-BR',
+                                            {
+                                                style: 'currency',
+                                                currency: 'BRL'
+                                            }
+                                        ) %>
+                                    </td>
+                                </tr>
+
+                            <% }); %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    <strong>Rendimento total:</strong>
+
+                    <%= cliente.vinculosEmpregaticios
+                        .reduce((total, vinculo) => total + vinculo.rendimento, 0)
+                        .toLocaleString('pt-BR', {
+                            style: 'currency',
+                            currency: 'BRL'
+                        }) %>
+                </p>
+
+            <% } %>
+
+        </section>
+
+        <div class="hero-actions">
+
+            <a href="/clientes/editar" class="btn btn-primary">
+                Editar cadastro
+            </a>
+
+            <a href="/painel" class="btn btn-secondary">
+                Voltar ao painel
+            </a>
+
+            <a href="/clientes/excluir" class="btn btn-outline">
+                Desativar conta
+            </a>
+
+        </div>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

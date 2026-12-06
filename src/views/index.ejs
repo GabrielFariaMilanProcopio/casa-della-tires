@@ -1,62 +1,78 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
-    <title>DriveRent | Aluguel de Automóveis</title>
+<%- include('partials/head', { titulo: 'Início' }) %>
 
-    <link rel="stylesheet" href="/css/style.css">
-</head>
 <body>
 
-    <header>
-        <div class="logo">Drive<span>Rent</span></div>
+    <%- include('partials/header') %>
 
-        <nav>
-            <a href="/">Início</a>
-        </nav>
-    </header>
+    <main class="container">
 
-    <main class="hero">
+        <section class="hero">
 
-        <span class="tag">GESTÃO DE AUTOMÓVEIS</span>
+            <span class="eyebrow">
+                MOBILIDADE COM CONFIANÇA
+            </span>
 
-        <h1>Seu próximo destino<br>
-            começa aqui.
-        </h1>
+            <h1>
+                Sua próxima viagem
+                <span>começa aqui.</span>
+            </h1>
 
-        <p>
-            Gerencie automóveis, pedidos de aluguel
-            e avaliações financeiras em uma única plataforma.
-        </p>
+            <p>
+                Solicite o aluguel de um automóvel,
+                acompanhe seus pedidos e consulte
+                suas avaliações financeiras.
+            </p>
 
-        <div class="cards">
+            <div class="hero-actions">
 
-            <article class="card">
-                <h2>Cliente</h2>
-                <p>
-                    Solicite aluguéis e acompanhe
-                    seus pedidos.
-                </p>
+                <% if (usuario) { %>
+
+                    <a href="/painel" class="btn btn-primary">
+                        Acessar meu painel
+                    </a>
+
+                <% } else { %>
+
+                    <a href="/cadastro" class="btn btn-primary">
+                        Criar minha conta
+                    </a>
+
+                    <a href="/login" class="btn btn-outline">
+                        Entrar
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+        <section class="features">
+
+            <article class="feature-card">
+                <span class="feature-number">01</span>
+                <h2>Escolha seu automóvel</h2>
+                <p>Consulte os veículos disponíveis no sistema.</p>
             </article>
 
-            <article class="card">
-                <h2>Agente</h2>
-                <p>
-                    Analise solicitações e registre
-                    avaliações financeiras.
-                </p>
+            <article class="feature-card">
+                <span class="feature-number">02</span>
+                <h2>Solicite seu aluguel</h2>
+                <p>Registre seu pedido e o período desejado.</p>
             </article>
 
-        </div>
+            <article class="feature-card">
+                <span class="feature-number">03</span>
+                <h2>Acompanhe seu pedido</h2>
+                <p>Consulte o resultado da avaliação financeira.</p>
+            </article>
+
+        </section>
 
     </main>
 
-    <footer>
-        DriveRent — Projeto Acadêmico | PUC Minas
-    </footer>
+    <%- include('partials/footer') %>
 
 </body>
 </html>

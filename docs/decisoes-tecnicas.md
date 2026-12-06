@@ -76,3 +76,41 @@ A aplicação poderá utilizar elementos gráficos genéricos relacionados a pne
 Os diagramas UML serão armazenados em diretórios separados por sprint, preservando as versões produzidas durante o desenvolvimento.
 
 Alterações relevantes deverão ser documentadas e refletidas na implementação final.
+
+## Decisões técnicas — Sprint 2
+
+### Arquitetura MVC e separação de responsabilidades
+
+A aplicação utiliza Node.js, Express, EJS e Mongoose. As responsabilidades foram distribuídas entre Routes, Controllers, Services, Models, Validators e Middlewares, evitando a concentração de regras de negócio nas interfaces.
+
+### Persistência
+
+O MongoDB Atlas foi adotado como banco de dados. A conexão é centralizada no módulo de configuração, utilizando variáveis de ambiente para proteger as credenciais.
+
+Foi adotada uma configuração explícita de servidores DNS para contornar problemas de resolução SRV identificados no ambiente de desenvolvimento.
+
+### Autenticação e autorização
+
+As senhas são protegidas por hash bcrypt. A autenticação utiliza sessões persistidas no MongoDB, com express-session e connect-mongo.
+
+As rotas restritas verificam a identidade, a situação da conta e o perfil do usuário autenticado.
+
+### Integridade cadastral
+
+As entidades Usuario e Cliente são armazenadas separadamente e relacionadas por identificador. A criação conjunta utiliza uma transação para preservar a consistência dos registros.
+
+### Exclusão lógica
+
+A exclusão de clientes foi implementada por meio da desativação da conta, preservando os dados necessários ao histórico de pedidos e contratos.
+
+Durante os testes, uma conta desativada foi reativada diretamente no banco de dados, recuperando o acesso sem necessidade de um novo cadastro.
+
+### Restrições cadastrais
+
+O CPF e o e-mail permanecem fixos durante a edição cadastral nesta versão.
+
+Cada cliente pode cadastrar até três vínculos empregatícios, contendo empregador e rendimento mensal. O limite é aplicado na interface, na validação do servidor e na modelagem de dados.
+
+### Evolução da documentação
+
+Os diagramas da Sprint 1 foram preservados. A Sprint 2 apresenta a revisão dos diagramas de classes, pacotes e casos de uso, além da criação do diagrama de componentes.

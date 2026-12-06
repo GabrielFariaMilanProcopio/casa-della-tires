@@ -1,0 +1,232 @@
+@startuml
+title Casa Della Tires - Diagrama de Classes - Sprint 2
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classBackgroundColor #F8F9FA
+skinparam classBorderColor #009246
+skinparam classHeaderBackgroundColor #E8F5E9
+skinparam ArrowColor #555555
+skinparam enumBorderColor #CE2B37
+skinparam linetype ortho
+
+hide circle
+
+package "Usuarios" {
+
+    class Usuario {
+    - id: ObjectId
+    - email: String
+    - senhaHash: String
+    - perfil: PerfilUsuario
+    - ativo: Boolean
+    - createdAt: Date
+    - updatedAt: Date
+}
+
+class Cliente {
+    - id: ObjectId
+    - usuarioId: ObjectId
+    - nome: String
+    - cpf: String
+    - rg: String
+    - endereco: String
+    - profissao: String
+    - vinculosEmpregaticios: VinculoEmpregaticio[]
+    - createdAt: Date
+    - updatedAt: Date
+}
+
+class VinculoEmpregaticio {
+    - empregador: String
+    - rendimento: Number
+}
+
+    class Agente {
+        - id: ObjectId
+        - nome: String
+        - cnpj: String
+        - endereco: String
+        - tipo: TipoAgente
+    }
+
+    enum PerfilUsuario {
+        CLIENTE
+        AGENTE
+    }
+
+    enum TipoAgente {
+        EMPRESA
+        BANCO
+    }
+}
+
+package "Automoveis" {
+
+    class Automovel {
+        - id: ObjectId
+        - marca: String
+        - modelo: String
+        - ano: Integer
+        - placa: String
+        - matricula: String
+        - proprietarioId: ObjectId
+        - tipoProprietario: TipoProprietario
+    }
+
+    enum TipoProprietario {
+        CLIENTE
+        EMPRESA
+        BANCO
+    }
+}
+
+package "Alugueis" {
+
+    class Pedido {
+        - id: ObjectId
+        - clienteId: ObjectId
+        - automovelId: ObjectId
+        - agenteId: ObjectId
+        - dataInicio: Date
+        - dataFim: Date
+        - dataCriacao: Date
+        - status: StatusPedido
+        + criar()
+        + editar()
+        + cancelar()
+        + atualizarStatus()
+    }
+
+    enum StatusPedido {
+        EM_ANALISE
+        APROVADO
+        REPROVADO
+        CANCELADO
+        CONTRATO_EM_EXECUCAO
+    }
+}
+
+package "Financeiro" {
+
+    class AvaliacaoFinanceira {
+        - id: ObjectId
+        - pedidoId: ObjectId
+        - agenteId: ObjectId
+        - dataAnalise: Date
+        - parecer: Parecer
+        - justificativa: String
+        + registrar()
+    }
+
+    enum Parecer {
+        APROVADO
+        REPROVADO
+    }
+
+    class ContratoCredito {
+        - id: ObjectId
+        - pedidoId: ObjectId
+        - bancoId: ObjectId
+        - valorFinanciado: Decimal
+        - prazoMeses: Integer
+        - situacao: SituacaoCredito
+    }
+
+    enum SituacaoCredito {
+        ATIVO
+        QUITADO
+        CANCELADO
+    }
+}
+
+Usuario "1" -- "0..1" Cliente : identifica
+Usuario "1" -- "0..1" Agente : identifica
+
+Usuario ..> PerfilUsuario
+Agente ..> TipoAgente
+
+Cliente "1" *-- "0..3" VinculoEmpregaticio
+
+Cliente "1" -- "0..*" Pedido : solicita
+Automovel "1" -- "0..*" Pedido : solicitado em
+Agente "0..1" -- "0..*" Pedido : responsavel
+
+Cliente "0..1" -- "0..*" Automovel : proprietario
+Agente "0..1" -- "0..*" Automovel : proprietario
+
+Automovel ..> TipoProprietario
+Pedido ..> StatusPedido
+
+Pedido "1" -- "0..1" AvaliacaoFinanceira
+Agente "1" -- "0..*" AvaliacaoFinanceira : realiza
+
+AvaliacaoFinanceira ..> Parecer
+
+Pedido "1" -- "0..1" ContratoCredito
+Agente "1" -- "0..*" ContratoCredito : concede
+
+ContratoCredito ..> SituacaoCredito
+
+note right of Usuario
+    Cada usuario possui exatamente
+    um perfil associado:
+    Cliente ou Agente.
+end note
+
+note right of Automovel
+    Cada automovel possui
+    exatamente um proprietario:
+    Cliente, Empresa ou Banco.
+end note
+
+note bottom of Pedido
+    Apenas o cliente proprietario
+    pode editar ou cancelar.
+
+    Pedidos cancelados nao podem
+    ser aprovados ou executados.
+end note
+
+note bottom of ContratoCredito
+    Somente agentes do tipo
+    BANCO podem conceder credito.
+end note
+package "Servicos implementados - Sprint 2" {
+
+    class AuthService <<service>> {
+        + cadastrarCliente(dados)
+        + autenticar(email, senha)
+    }
+
+    class ClienteService <<service>> {
+        + buscarPorUsuario(usuarioId)
+        + atualizar(usuarioId, dados)
+        + desativar(usuarioId)
+    }
+}
+
+AuthService ..> Usuario
+AuthService ..> Cliente
+ClienteService ..> Cliente
+ClienteService ..> Usuario
+
+note bottom of Cliente
+    Maximo de tres vinculos empregaticios.
+    CPF e e-mail fixos durante a edicao.
+end note
+
+note left of Usuario
+    Exclusao logica por ativo = false.
+    Senha protegida por hash bcrypt.
+end note
+
+legend bottom
+    Usuario, Cliente e VinculoEmpregaticio:
+    implementados na Sprint 2.
+
+    Demais entidades de negocio:
+    modelagem prevista para a Sprint 3.
+endlegend
+
+@enduml

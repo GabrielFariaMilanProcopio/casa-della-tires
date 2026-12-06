@@ -1,0 +1,69 @@
+
+<%- include('../partials/head', { titulo: 'Desativar conta' }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container auth-container">
+
+        <section class="form-card">
+
+            <span class="eyebrow">GERENCIAMENTO DA CONTA</span>
+
+            <h1>Desativar conta</h1>
+
+            <div class="alert alert-error">
+
+                <strong>Atenção!</strong>
+
+                <p>
+                    Após a desativação, você não poderá
+                    acessar sua conta ou solicitar novos aluguéis.
+                </p>
+
+                <p>
+                    Seus registros serão preservados para
+                    manter a integridade do histórico do sistema.
+                </p>
+
+            </div>
+
+            <form action="/clientes/excluir" method="POST">
+
+                <input type="hidden" name="_csrf"
+                    value="<%= csrfToken %>">
+
+                <div class="form-group">
+
+                    <label for="confirmacao">
+                        Digite DESATIVAR para confirmar
+                    </label>
+
+                    <input
+                        id="confirmacao"
+                        name="confirmacao"
+                        autocomplete="off"
+                        required>
+
+                </div>
+
+                <button type="submit" class="btn btn-danger btn-full">
+                    Confirmar desativação
+                </button>
+
+                <a href="/clientes/perfil"
+                    class="btn btn-secondary btn-full">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+
+@startuml
+
+title Casa Della Tires - Diagrama de Componentes - Sprint 2
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam componentBackgroundColor #F8F5EE
+skinparam componentBorderColor #174C35
+skinparam ArrowColor #174C35
+
+actor Cliente
+
+component "Navegador" as Browser
+
+package "Apresentacao" {
+    component "Views EJS" as Views
+    component "Partials EJS" as Partials
+    component "CSS" as CSS
+}
+
+package "Node.js / Express" {
+
+    component "Server" as Server
+    component "App Express" as App
+    component "Routes" as Routes
+    component "Controllers" as Controllers
+    component "Validators" as Validators
+    component "Middlewares" as Middlewares
+    component "Services" as Services
+    component "Models Mongoose" as Models
+    component "Express Session" as Session
+    component "Database Config" as Database
+    component "Bcrypt" as Bcrypt
+}
+
+database "MongoDB Atlas" as Mongo
+
+Cliente --> Browser
+Browser --> App : HTTP
+
+Server --> Database
+Server --> App
+
+App --> Routes
+App --> Session
+App --> Middlewares
+App --> CSS
+
+Routes --> Validators
+Routes --> Middlewares
+Routes --> Controllers
+
+Controllers --> Services
+Controllers --> Views
+
+Views --> Partials
+
+Services --> Models
+Services --> Bcrypt
+
+Middlewares --> Models
+
+Models --> Mongo
+Session --> Mongo : connect-mongo
+Database --> Mongo
+
+@enduml

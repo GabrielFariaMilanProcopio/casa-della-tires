@@ -1,0 +1,109 @@
+
+<%- include('../partials/head', { titulo: 'Editar cadastro' }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container auth-container">
+
+        <section class="form-card form-card-wide">
+
+            <span class="eyebrow">DADOS DO CLIENTE</span>
+
+            <h1>Editar cadastro</h1>
+
+            <p>Atualize suas informações pessoais e profissionais.</p>
+
+            <%- include('../partials/alertas') %>
+
+            <form action="/clientes/editar" method="POST">
+
+                <input type="hidden" name="_csrf"
+                    value="<%= csrfToken %>">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-column">
+
+                        <label for="nome">Nome completo</label>
+
+                        <input id="nome" name="nome"
+                            value="<%= cliente.nome %>" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="cpf">CPF</label>
+
+                        <input id="cpf"
+                            value="<%= cliente.cpf %>" readonly>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="rg">RG</label>
+
+                        <input id="rg" name="rg"
+                            value="<%= cliente.rg %>" required>
+
+                    </div>
+
+                    <div class="form-group full-column">
+
+                        <label for="endereco">Endereço</label>
+
+                        <input id="endereco" name="endereco"
+                            value="<%= cliente.endereco %>" required>
+
+                    </div>
+
+                    <div class="form-group full-column">
+
+                        <label for="profissao">Profissão</label>
+
+                        <input id="profissao" name="profissao"
+                            value="<%= cliente.profissao %>" required>
+
+                    </div>
+
+                </div>
+
+                <h2>Vínculos empregatícios</h2>
+
+                <p>
+                    Cadastre até três empregadores e seus respectivos
+                    rendimentos mensais. Deixe os campos vazios
+                    caso não possua outros vínculos.
+                </p>
+
+                <% for (let indice = 0; indice < 3; indice++) { %>
+
+                    <%- include('../partials/vinculoEmpregaticio', {
+                        indice,
+                        vinculo: cliente.vinculosEmpregaticios[indice] || {}
+                    }) %>
+
+                <% } %>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Salvar alterações
+                </button>
+
+                <a href="/clientes/perfil"
+                    class="btn btn-secondary btn-full">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

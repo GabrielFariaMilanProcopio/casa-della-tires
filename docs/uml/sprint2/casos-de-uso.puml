@@ -1,0 +1,68 @@
+
+@startuml
+
+title Casa Della Tires - Casos de Uso - Sprint 2
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam actorBorderColor #009246
+skinparam usecaseBackgroundColor #F5F5F5
+skinparam usecaseBorderColor #009246
+skinparam ArrowColor #555555
+skinparam rectangleBorderColor #CE2B37
+
+actor "Cliente" as Cliente
+
+rectangle "Casa Della Tires - Sprint 2" {
+
+    package "Autenticacao" {
+
+        usecase "Realizar cadastro" as UC01
+        usecase "Realizar login" as UC02
+        usecase "Encerrar sessao" as UC03
+        usecase "Acessar painel" as UC04
+    }
+
+    package "Gestao de clientes" {
+
+        usecase "Consultar cadastro" as UC05
+        usecase "Editar cadastro" as UC06
+        usecase "Desativar conta" as UC07
+        usecase "Gerenciar vinculos\nempregaticios" as UC08
+        usecase "Consultar rendimentos" as UC09
+        usecase "Confirmar desativacao" as UC10
+    }
+}
+
+Cliente --> UC01
+Cliente --> UC02
+Cliente --> UC03
+Cliente --> UC04
+Cliente --> UC05
+Cliente --> UC06
+Cliente --> UC07
+Cliente --> UC08
+Cliente --> UC09
+
+UC08 ..> UC06 : <<extend>>
+UC09 ..> UC05 : <<extend>>
+UC07 ..> UC10 : <<include>>
+
+note right of UC08
+    Limite de tres empregadores.
+    Rendimentos nao negativos.
+end note
+
+note right of UC07
+    Exclusao logica.
+    Preserva os dados cadastrados.
+end note
+
+note bottom of UC05
+    Requer autenticacao.
+    Acesso restrito ao proprio cadastro.
+end note
+
+@enduml

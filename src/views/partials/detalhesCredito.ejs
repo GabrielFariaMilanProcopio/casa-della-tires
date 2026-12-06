@@ -1,0 +1,99 @@
+
+<section class="data-card">
+
+    <h2>Contrato de crédito</h2>
+
+    <% if (credito) { %>
+
+        <p>
+            <strong>Instituição financeira:</strong>
+            <%= credito.agenteId?.nome || 'Não disponível' %>
+        </p>
+
+        <p>
+            <strong>Valor:</strong>
+
+            <%= credito.valor.toLocaleString(
+                'pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                }
+            ) %>
+        </p>
+
+        <p>
+            <strong>Prazo:</strong>
+            <%= credito.prazoMeses %> meses
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+
+            <span class="credit-status credit-<%= credito.status.toLowerCase() %>">
+                <%= credito.status %>
+            </span>
+        </p>
+
+        <p>
+            <strong>Data da contratação:</strong>
+
+            <%= credito.dataContratacao.toLocaleDateString(
+                'pt-BR'
+            ) %>
+        </p>
+
+    <% } else { %>
+
+        <p>Nenhum contrato de crédito associado.</p>
+
+    <% } %>
+
+    <div class="hero-actions">
+
+        <% if (podeConcederCredito) { %>
+
+            <a
+                href="/contratos/<%= pedido._id %>/credito"
+                class="btn btn-primary"
+            >
+                Conceder crédito
+            </a>
+
+        <% } %>
+
+        <% if (podeEditarCredito) { %>
+
+            <a
+                href="/contratos/<%= pedido._id %>/credito/editar"
+                class="btn btn-outline"
+            >
+                Editar crédito
+            </a>
+
+        <% } %>
+
+        <% if (podeCancelarCredito) { %>
+
+            <a
+                href="/contratos/<%= pedido._id %>/credito/cancelar"
+                class="btn btn-danger"
+            >
+                Cancelar crédito
+            </a>
+
+        <% } %>
+
+        <% if (podeQuitarCredito) { %>
+
+            <a
+                href="/contratos/<%= pedido._id %>/credito/quitar"
+                class="btn btn-primary"
+            >
+                Quitar crédito
+            </a>
+
+        <% } %>
+
+    </div>
+
+</section>

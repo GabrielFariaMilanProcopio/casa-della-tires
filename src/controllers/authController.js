@@ -84,8 +84,24 @@ async function entrar(req, res, next) {
         });
 
     } catch (erro) {
+
+        console.error(
+            'ERRO NA AUTENTICACAO:',
+            erro.name,
+            erro.code || '',
+            erro.message === 'E-mail ou senha inválidos.'
+                ? 'Credenciais recusadas'
+                : 'Falha interna'
+        );
+
+        if (erro.message !== 'E-mail ou senha inválidos.') {
+            return next(erro);
+        }
+
         res.status(401).render('auth/login', {
-            erros: ['Não foi possível autenticar. Verifique suas credenciais.'],
+            erros: [
+                'Não foi possível autenticar. Verifique suas credenciais.'
+            ],
             sucesso: false
         });
     }

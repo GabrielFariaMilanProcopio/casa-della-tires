@@ -1,0 +1,113 @@
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container dashboard">
+
+        <span class="eyebrow">GESTÃO DE CONTRATOS</span>
+
+        <h1>Contratos</h1>
+
+        <p>
+            Consulte pedidos aprovados, contratos em execução
+            e históricos de crédito de pedidos cancelados.
+        </p>
+
+        <%- include('../partials/alertas') %>
+
+        <div class="hero-actions">
+
+            <a href="/painel" class="btn btn-outline">
+                Voltar ao painel
+            </a>
+
+        </div>
+
+        <% if (pedidos.length === 0) { %>
+
+            <section class="data-card">
+
+                <h2>Nenhum contrato disponível</h2>
+
+                <p>
+                    Não existem pedidos ou históricos
+                    financeiros disponíveis para consulta.
+                </p>
+
+            </section>
+
+        <% } else { %>
+
+            <section class="features">
+
+                <% pedidos.forEach(pedido => { %>
+
+                    <article class="feature-card">
+
+                        <span class="profile-tag">
+
+                            <%= ({
+                                APROVADO: 'Aprovado',
+                                CONTRATO_EM_EXECUCAO: 'Contrato em execução',
+                                CANCELADO: 'Cancelado',
+                                EM_ANALISE: 'Em análise',
+                                REPROVADO: 'Reprovado'
+                            })[pedido.status] || pedido.status %>
+
+                        </span>
+
+                        <h2>
+                            <%= pedido.automovelId.marca %>
+                            <%= pedido.automovelId.modelo %>
+                        </h2>
+
+                        <p>
+                            Cliente: <%= pedido.clienteId.nome %>
+                        </p>
+
+                        <p>
+                            Início:
+                            <%= pedido.dataInicio.toLocaleDateString(
+                                'pt-BR', { timeZone: 'UTC' }
+                            ) %>
+                        </p>
+
+                        <p>
+                            Término:
+                            <%= pedido.dataFim.toLocaleDateString(
+                                'pt-BR', { timeZone: 'UTC' }
+                            ) %>
+                        </p>
+
+                        <% if (pedido.status === 'CANCELADO') { %>
+
+                            <p>
+                                Histórico financeiro preservado.
+                            </p>
+
+                        <% } %>
+
+                        <a
+                            href="/contratos/<%= pedido._id %>"
+                            class="feature-link"
+                        >
+                            Ver detalhes
+                        </a>
+
+                    </article>
+
+                <% }); %>
+
+            </section>
+
+        <% } %>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

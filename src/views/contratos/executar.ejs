@@ -1,0 +1,112 @@
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container auth-container">
+
+        <section class="form-card form-card-wide">
+
+            <span class="eyebrow">CONTRATAÇÃO</span>
+
+            <h1>Executar contrato de aluguel</h1>
+
+            <p>
+                Confirme os dados antes de formalizar o aluguel.
+            </p>
+
+            <%- include('../partials/alertas') %>
+
+            <section class="data-card">
+
+                <h2>Resumo da contratação</h2>
+
+                <p>
+                    <strong>Cliente:</strong>
+                    <%= pedido.clienteId.nome %>
+                </p>
+
+                <p>
+                    <strong>Automóvel:</strong>
+                    <%= pedido.automovelId.marca %>
+                    <%= pedido.automovelId.modelo %>
+                </p>
+
+                <p>
+                    <strong>Início:</strong>
+
+                    <%= pedido.dataInicio.toLocaleDateString(
+                        'pt-BR', { timeZone: 'UTC' }
+                    ) %>
+                </p>
+
+                <p>
+                    <strong>Término:</strong>
+
+                    <%= pedido.dataFim.toLocaleDateString(
+                        'pt-BR', { timeZone: 'UTC' }
+                    ) %>
+                </p>
+
+                <p>
+                    <strong>Crédito associado:</strong>
+
+                    <%= credito
+                        ? credito.valor.toLocaleString(
+                            'pt-BR', {
+                                style: 'currency',
+                                currency: 'BRL'
+                            }
+                        )
+                        : 'Sem financiamento' %>
+                </p>
+
+            </section>
+
+            <form action="/contratos/<%= pedido._id %>/executar"
+                method="POST">
+
+                <input type="hidden"
+                    name="_csrf"
+                    value="<%= csrfToken %>">
+
+                <div class="form-group">
+
+                    <label for="confirmacao">
+                        Digite EXECUTAR para confirmar
+                    </label>
+
+                    <input type="text"
+                        id="confirmacao"
+                        name="confirmacao"
+                        autocomplete="off"
+                        required>
+
+                </div>
+
+                <div class="hero-actions">
+
+                    <button type="submit"
+                        class="btn btn-primary">
+                        Confirmar execução
+                    </button>
+
+                    <a href="/contratos/<%= pedido._id %>"
+                        class="btn btn-outline">
+                        Voltar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+
+<%
+    const rotulos = {
+        EM_ANALISE: 'Em análise',
+        APROVADO: 'Aprovado',
+        REPROVADO: 'Reprovado',
+        CANCELADO: 'Cancelado',
+        CONTRATO_EM_EXECUCAO: 'Contrato em execução'
+    };
+%>
+
+<span class="status-pedido status-<%= status.toLowerCase() %>">
+    <%= rotulos[status] || status %>
+</span>

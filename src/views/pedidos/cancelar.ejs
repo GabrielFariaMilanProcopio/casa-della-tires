@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="auth-container">
+
+        <section class="form-card">
+
+            <span class="eyebrow">RESERVAS</span>
+
+            <h1>Cancelar pedido</h1>
+
+            <p>
+                Você está prestes a cancelar sua solicitação
+                de aluguel do veículo
+                <strong>
+                    <%= pedido.automovelId?.marca %>
+                    <%= pedido.automovelId?.modelo %>
+                </strong>.
+            </p>
+
+            <p>
+                O pedido permanecerá no histórico,
+                mas não poderá ser aprovado.
+            </p>
+
+            <form action="/pedidos/<%= pedido._id %>/cancelar"
+                method="POST">
+
+                <input type="hidden" name="_csrf"
+                    value="<%= csrfToken %>">
+
+                <div class="form-group">
+
+                    <label for="confirmacao">
+                        Digite CANCELAR para confirmar
+                    </label>
+
+                    <input id="confirmacao"
+                        name="confirmacao" required>
+
+                </div>
+
+                <button type="submit"
+                    class="btn btn-danger btn-full">
+                    Confirmar cancelamento
+                </button>
+
+            </form>
+
+            <a href="/pedidos" class="btn btn-outline">
+                Voltar
+            </a>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

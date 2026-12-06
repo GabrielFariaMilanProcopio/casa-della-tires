@@ -1,0 +1,40 @@
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container dashboard">
+
+        <span class="eyebrow">
+            GESTÃO DE CONTRATOS
+        </span>
+
+        <h1>Detalhes do contrato</h1>
+
+        <%- include('../partials/alertas') %>
+
+        <%- include('../partials/resumoPedidoContrato') %>
+
+        <%- include('../partials/detalhesCredito') %>
+
+        <%- include('../partials/detalhesAluguel') %>
+
+        <div class="hero-actions">
+
+            <a
+                href="/contratos"
+                class="btn btn-outline"
+            >
+                Voltar
+            </a>
+
+        </div>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container auth-container">
+
+        <section class="form-card form-card-wide">
+
+            <span class="eyebrow">ÁREA BANCÁRIA</span>
+
+            <h1>Contrato de crédito</h1>
+
+            <p>
+                Registre o financiamento associado ao pedido.
+            </p>
+
+            <%- include('../partials/alertas') %>
+
+            <section class="data-card">
+
+                <p>
+                    <strong>Cliente:</strong>
+                    <%= pedido.clienteId.nome %>
+                </p>
+
+                <p>
+                    <strong>Automóvel:</strong>
+                    <%= pedido.automovelId.marca %>
+                    <%= pedido.automovelId.modelo %>
+                </p>
+
+            </section>
+
+            <form action="/contratos/<%= pedido._id %>/credito"
+                method="POST">
+
+                <input type="hidden"
+                    name="_csrf"
+                    value="<%= csrfToken %>">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="valor">
+                            Valor do crédito (R$)
+                        </label>
+
+                        <input type="number"
+                            id="valor"
+                            name="valor"
+                            min="0.01"
+                            max="1000000"
+                            step="0.01"
+                            value="<%= dados.valor || '' %>"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="prazoMeses">
+                            Prazo em meses
+                        </label>
+
+                        <input type="number"
+                            id="prazoMeses"
+                            name="prazoMeses"
+                            min="1"
+                            max="120"
+                            step="1"
+                            value="<%= dados.prazoMeses || '' %>"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-actions">
+
+                    <button type="submit"
+                        class="btn btn-primary">
+                        Registrar crédito
+                    </button>
+
+                    <a href="/contratos/<%= pedido._id %>"
+                        class="btn btn-outline">
+                        Voltar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

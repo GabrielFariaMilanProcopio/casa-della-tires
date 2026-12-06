@@ -1,0 +1,140 @@
+
+@startuml
+
+title Casa Della Tires - Diagrama de Componentes - Sprint 3
+
+skinparam backgroundColor #FFFFFF
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam componentBackgroundColor #F8F5EE
+skinparam componentBorderColor #174C35
+skinparam ArrowColor #174C35
+skinparam databaseBorderColor #CE2B37
+
+actor Cliente
+actor "Agente Empresarial" as Empresa
+actor "Agente Bancario" as Banco
+
+component "Navegador Web" as Browser
+
+package "Apresentacao" {
+    component "Views EJS" as Views
+    component "Partials EJS" as Partials
+    component "CSS responsivo" as CSS
+}
+
+package "Node.js / Express" {
+
+    component "Server" as Server
+    component "App Express" as App
+    component "Routes" as Routes
+    component "Controllers" as Controllers
+
+    package "Seguranca e validacao" {
+        component "Autenticacao e Autorizacao" as Auth
+        component "Protecao CSRF" as CSRF
+        component "Express Validator" as Validators
+        component "Helmet" as Helmet
+        component "Bcrypt" as Bcrypt
+    }
+
+    package "Servicos de negocio" {
+        component "Autenticacao" as AuthService
+        component "Gestao de Clientes" as ClienteService
+        component "Gestao de Agentes" as AgenteService
+        component "Gestao de Automoveis" as AutomovelService
+        component "Gestao de Pedidos" as PedidoService
+        component "Avaliacao Financeira" as AvaliacaoService
+        component "Contratos de Aluguel" as ContratoService
+        component "Contratos de Credito" as CreditoService
+    }
+
+    package "Persistencia" {
+        component "Models Mongoose" as Models
+        component "Express Session" as Session
+        component "Connect Mongo" as MongoStore
+        component "Database Config" as Database
+    }
+}
+
+component "Seed de Agentes" as Seed
+
+database "MongoDB Atlas" as Mongo
+
+Cliente --> Browser
+Empresa --> Browser
+Banco --> Browser
+
+Browser --> App : HTTP
+App --> Browser : HTML / CSS
+
+Server --> Database
+Server --> App
+Server --> Models
+
+App --> Routes
+App --> Session
+App --> CSRF
+App --> Helmet
+App --> CSS
+
+Routes --> Auth
+Routes --> Validators
+Routes --> Controllers
+
+Controllers --> Views
+Controllers --> AuthService
+Controllers --> ClienteService
+Controllers --> AgenteService
+Controllers --> AutomovelService
+Controllers --> PedidoService
+Controllers --> AvaliacaoService
+Controllers --> ContratoService
+Controllers --> CreditoService
+
+Views --> Partials
+
+AuthService --> Bcrypt
+AuthService --> Models
+ClienteService --> Models
+AgenteService --> Models
+AutomovelService --> Models
+PedidoService --> Models
+AvaliacaoService --> Models
+ContratoService --> Models
+CreditoService --> Models
+
+ContratoService --> CreditoService
+
+Auth --> Models
+
+Models --> Mongo : CRUD / transacoes
+Session --> MongoStore
+MongoStore --> Mongo
+Database --> Mongo
+
+Seed --> Models
+Seed --> Database
+Seed --> Bcrypt
+
+note right of Models
+    Persistencia das oito
+    entidades de negocio.
+end note
+
+note bottom of AvaliacaoService
+    Controle de aprovacoes
+    e conflitos de reservas.
+end note
+
+note bottom of CreditoService
+    Concessao, atualizacao,
+    cancelamento e quitacao.
+end note
+
+note bottom of CSRF
+    Token vinculado a sessao.
+    Protecao de operacoes POST.
+end note
+
+@enduml

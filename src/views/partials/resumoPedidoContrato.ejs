@@ -1,0 +1,51 @@
+
+<section class="data-card">
+
+    <h2>Informações do pedido</h2>
+
+    <p>
+        <strong>Cliente:</strong>
+        <%= pedido.clienteId.nome %>
+    </p>
+
+    <p>
+        <strong>Automóvel:</strong>
+        <%= pedido.automovelId.marca %>
+        <%= pedido.automovelId.modelo %>
+    </p>
+
+    <p>
+        <strong>Placa:</strong>
+        <%= pedido.automovelId.placa %>
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+
+        <%= ({
+            APROVADO: 'Aprovado',
+            CONTRATO_EM_EXECUCAO: 'Contrato em execução',
+            CANCELADO: 'Cancelado',
+            EM_ANALISE: 'Em análise',
+            REPROVADO: 'Reprovado'
+        })[pedido.status] || pedido.status %>
+
+    </p>
+
+    <p>
+        <strong>Data inicial:</strong>
+
+        <%= pedido.dataInicio.toLocaleDateString(
+            'pt-BR', { timeZone: 'UTC' }
+        ) %>
+    </p>
+
+    <p>
+        <strong>Data final:</strong>
+
+        <%= pedido.dataFim.toLocaleDateString(
+            'pt-BR', { timeZone: 'UTC' }
+        ) %>
+    </p>
+
+</section>

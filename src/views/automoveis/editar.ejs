@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="auth-container">
+
+        <section class="form-card form-card-wide">
+
+            <span class="eyebrow">GESTAO DE FROTA</span>
+
+            <h1>Editar automovel</h1>
+
+            <p>Atualize os dados do veiculo.</p>
+
+            <%- include('../partials/alertas') %>
+
+            <form action="/automoveis/<%= dados._id %>/editar"
+                method="POST">
+
+                <%- include('../partials/formAutomovel') %>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

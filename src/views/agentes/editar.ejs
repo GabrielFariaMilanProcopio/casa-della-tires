@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="auth-container">
+
+        <section class="form-card form-card-wide">
+
+            <span class="eyebrow">GESTÃO DE AGENTES</span>
+
+            <h1>Editar cadastro</h1>
+
+            <%- include('../partials/alertas') %>
+
+            <form action="/agentes/editar" method="POST">
+
+                <input type="hidden" name="_csrf"
+                    value="<%= csrfToken %>">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-column">
+                        <label for="nome">Nome da instituição</label>
+                        <input id="nome" name="nome"
+                            value="<%= dados.nome %>" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cnpj">CNPJ</label>
+                        <input id="cnpj"
+                            value="<%= dados.cnpj %>" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo">Tipo de agente</label>
+                        <input id="tipo"
+                            value="<%= dados.tipo %>" readonly>
+                    </div>
+
+                    <div class="form-group full-column">
+                        <label for="endereco">Endereço</label>
+                        <input id="endereco" name="endereco"
+                            value="<%= dados.endereco %>" required>
+                    </div>
+
+                </div>
+
+                <div class="hero-actions">
+
+                    <button type="submit"
+                        class="btn btn-primary">
+                        Salvar alterações
+                    </button>
+
+                    <a href="/agentes/perfil"
+                        class="btn btn-outline">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

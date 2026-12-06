@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="auth-container">
+
+        <section class="form-card">
+
+            <span class="eyebrow">GESTÃO DE AGENTES</span>
+
+            <h1>Desativar conta</h1>
+
+            <p>
+                Você está prestes a desativar a conta de
+                <strong><%= agente.nome %></strong>.
+            </p>
+
+            <p>
+                O acesso será bloqueado, mas os registros
+                da instituição serão preservados.
+            </p>
+
+            <form action="/agentes/excluir" method="POST">
+
+                <input type="hidden" name="_csrf"
+                    value="<%= csrfToken %>">
+
+                <div class="form-group">
+
+                    <label for="confirmacao">
+                        Digite DESATIVAR para confirmar
+                    </label>
+
+                    <input id="confirmacao"
+                        name="confirmacao" required>
+
+                </div>
+
+                <button type="submit"
+                    class="btn btn-danger btn-full">
+                    Desativar conta
+                </button>
+
+            </form>
+
+            <a href="/agentes/perfil"
+                class="btn btn-outline">
+                Cancelar
+            </a>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

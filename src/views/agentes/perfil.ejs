@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container dashboard">
+
+        <span class="eyebrow">GESTÃO DE AGENTES</span>
+
+        <h1>Meu perfil</h1>
+
+        <p>Consulte os dados da sua instituição.</p>
+
+        <%- include('../partials/alertas') %>
+
+        <section class="data-card">
+
+            <span class="profile-tag">
+                <%= agente.tipo %>
+            </span>
+
+            <h2><%= agente.nome %></h2>
+
+            <div class="data-grid">
+
+                <div>
+                    <strong>CNPJ</strong>
+                    <p><%= agente.cnpj %></p>
+                </div>
+
+                <div>
+                    <strong>E-mail</strong>
+                    <p><%= usuario.email %></p>
+                </div>
+
+                <div>
+                    <strong>Endereço</strong>
+                    <p><%= agente.endereco %></p>
+                </div>
+
+                <div>
+                    <strong>Tipo de instituição</strong>
+                    <p><%= agente.tipo %></p>
+                </div>
+
+            </div>
+
+            <div class="hero-actions">
+
+                <a href="/agentes/editar"
+                    class="btn btn-primary">
+                    Editar cadastro
+                </a>
+
+                <a href="/painel"
+                    class="btn btn-outline">
+                    Voltar ao painel
+                </a>
+
+                <a href="/agentes/excluir"
+                    class="btn btn-danger">
+                    Desativar conta
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

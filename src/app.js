@@ -10,6 +10,7 @@ const authRoutes = require('./routes/authRoutes');
 const paginaRoutes = require('./routes/paginaRoutes');
 const clienteRoutes = require('./routes/clienteRoutes');
 const automovelRoutes = require('./routes/automovelRoutes');
+const agenteRoutes = require('./routes/agenteRoutes');
 
 function criarApp() {
     const app = express();
@@ -45,6 +46,7 @@ function criarApp() {
     app.use('/', paginaRoutes);
     app.use('/clientes', clienteRoutes);
     app.use('/automoveis', automovelRoutes);
+    app.use('/agentes', agenteRoutes);
 
     app.use((req, res) => {
         res.status(404).send('Página não encontrada.');

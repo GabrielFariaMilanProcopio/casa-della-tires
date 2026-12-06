@@ -1,0 +1,6 @@
+const DECISOES_AVALIACAO = Object.freeze({
+    APROVADO: 'APROVADO',
+    REPROVADO: 'REPROVADO'
+});
+
+module.exports = DECISOES_AVALIACAO;

@@ -1,0 +1,92 @@
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container dashboard">
+
+        <span class="eyebrow">ÁREA FINANCEIRA</span>
+
+        <h1>Pedidos pendentes</h1>
+
+        <p>Analise as solicitações de aluguel recebidas.</p>
+
+        <%- include('../partials/alertas') %>
+
+        <div class="hero-actions">
+
+            <a href="/avaliacoes/historico"
+                class="btn btn-outline">
+                Histórico de avaliações
+            </a>
+
+            <a href="/painel" class="btn btn-outline">
+                Voltar ao painel
+            </a>
+
+        </div>
+
+        <% if (pedidos.length === 0) { %>
+
+            <section class="data-card">
+                <h2>Nenhum pedido pendente</h2>
+                <p>Não existem solicitações aguardando análise.</p>
+            </section>
+
+        <% } else { %>
+
+            <section class="features">
+
+                <% pedidos.forEach(pedido => { %>
+
+                    <article class="feature-card">
+
+                        <span class="profile-tag">
+                            Em análise
+                        </span>
+
+                        <h2>
+                            <%= pedido.automovelId.marca %>
+                            <%= pedido.automovelId.modelo %>
+                        </h2>
+
+                        <p>
+                            Cliente:
+                            <%= pedido.clienteId.nome %>
+                        </p>
+
+                        <p>
+                            Início:
+                            <%= pedido.dataInicio.toLocaleDateString(
+                                'pt-BR', { timeZone: 'UTC' }
+                            ) %>
+                        </p>
+
+                        <p>
+                            Término:
+                            <%= pedido.dataFim.toLocaleDateString(
+                                'pt-BR', { timeZone: 'UTC' }
+                            ) %>
+                        </p>
+
+                        <a href="/avaliacoes/<%= pedido._id %>/avaliar"
+                            class="feature-link">
+                            Avaliar solicitação
+                        </a>
+
+                    </article>
+
+                <% }); %>
+
+            </section>
+
+        <% } %>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

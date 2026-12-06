@@ -1,0 +1,77 @@
+
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+<div class="form-grid">
+
+    <div class="form-group full-column">
+
+        <label for="automovelId">Automóvel</label>
+
+        <select id="automovelId"
+            name="automovelId" required>
+
+            <option value="">Selecione um automóvel</option>
+
+            <% automoveis.forEach(automovel => { %>
+
+                <option value="<%= automovel._id %>"
+                    <%= String(dados.automovelId?._id
+                        || dados.automovelId || '') ===
+                        String(automovel._id)
+                        ? 'selected' : '' %>>
+
+                    <%= automovel.marca %>
+                    <%= automovel.modelo %>
+                    — <%= automovel.ano %>
+
+                </option>
+
+            <% }); %>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="dataInicio">Data inicial</label>
+
+        <input type="date"
+            id="dataInicio"
+            name="dataInicio"
+            value="<%= dados.dataInicio
+                ? new Date(dados.dataInicio)
+                    .toISOString().slice(0, 10)
+                : '' %>"
+            required>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="dataFim">Data final</label>
+
+        <input type="date"
+            id="dataFim"
+            name="dataFim"
+            value="<%= dados.dataFim
+                ? new Date(dados.dataFim)
+                    .toISOString().slice(0, 10)
+                : '' %>"
+            required>
+
+    </div>
+
+</div>
+
+<div class="hero-actions">
+
+    <button type="submit" class="btn btn-primary">
+        Salvar pedido
+    </button>
+
+    <a href="/pedidos" class="btn btn-outline">
+        Voltar
+    </a>
+
+</div>

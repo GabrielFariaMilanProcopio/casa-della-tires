@@ -11,6 +11,8 @@ const paginaRoutes = require('./routes/paginaRoutes');
 const clienteRoutes = require('./routes/clienteRoutes');
 const automovelRoutes = require('./routes/automovelRoutes');
 const agenteRoutes = require('./routes/agenteRoutes');
+const pedidoRoutes = require('./routes/pedidoRoutes');
+const avaliacaoRoutes = require('./routes/avaliacaoRoutes');
 
 function criarApp() {
     const app = express();
@@ -47,13 +49,22 @@ function criarApp() {
     app.use('/clientes', clienteRoutes);
     app.use('/automoveis', automovelRoutes);
     app.use('/agentes', agenteRoutes);
+    app.use('/pedidos', pedidoRoutes);
+    app.use('/avaliacoes', avaliacaoRoutes);
 
     app.use((req, res) => {
         res.status(404).send('Página não encontrada.');
     });
 
     app.use((erro, req, res, next) => {
-        console.error(erro.name, erro.code || '');
+        console.error('Tipo do erro:', erro.name);
+
+if (erro.name === 'ValidationError') {
+    for (const [campo, detalhe] of Object.entries(erro.errors || {})) {
+        console.error('Campo:', campo);
+        console.error('Validacao:', detalhe.kind);
+    }
+}
 
         if (res.headersSent) {
             return next(erro);

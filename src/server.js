@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const criarApp = require('./app');
@@ -8,6 +7,8 @@ const Usuario = require('./models/Usuario');
 const Cliente = require('./models/Cliente');
 const Agente = require('./models/Agente');
 const Automovel = require('./models/Automovel');
+const Pedido = require('./models/Pedido');
+const AvaliacaoFinanceira = require('./models/AvaliacaoFinanceira');
 
 const PORT = process.env.PORT || 3000;
 
@@ -19,7 +20,9 @@ async function iniciarServidor() {
           Usuario.init(),
           Cliente.init(),
           Agente.init(),
-          Automovel.init()
+          Automovel.init(),
+          Pedido.init(),
+          AvaliacaoFinanceira.init()
     ]);
 
         const app = criarApp();

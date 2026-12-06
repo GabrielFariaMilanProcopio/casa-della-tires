@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container dashboard">
+
+        <span class="eyebrow">MINHAS RESERVAS</span>
+
+        <h1>Meus pedidos</h1>
+
+        <p>Acompanhe suas solicitações de aluguel.</p>
+
+        <%- include('../partials/alertas') %>
+
+        <div class="hero-actions">
+
+            <a href="/pedidos/novo" class="btn btn-primary">
+                Solicitar aluguel
+            </a>
+
+            <a href="/painel" class="btn btn-outline">
+                Voltar ao painel
+            </a>
+
+        </div>
+
+        <% if (pedidos.length === 0) { %>
+
+            <section class="data-card">
+
+                <h2>Nenhum pedido realizado</h2>
+
+                <p>
+                    Solicite seu primeiro aluguel
+                    para começar.
+                </p>
+
+            </section>
+
+        <% } else { %>
+
+            <section class="features">
+
+                <% pedidos.forEach(pedido => { %>
+
+                    <article class="feature-card">
+
+                        <%- include('../partials/statusPedido', {
+                            status: pedido.status
+                        }) %>
+
+                        <h2>
+                            <%= pedido.automovelId?.marca %>
+                            <%= pedido.automovelId?.modelo %>
+                        </h2>
+
+                        <p>
+                            Início:
+                            <%= pedido.dataInicio.toLocaleDateString(
+                                'pt-BR', { timeZone: 'UTC' }
+                            ) %>
+                        </p>
+
+                        <p>
+                            Término:
+                            <%= pedido.dataFim.toLocaleDateString(
+                                'pt-BR', { timeZone: 'UTC' }
+                            ) %>
+                        </p>
+
+                        <a href="/pedidos/<%= pedido._id %>"
+                            class="feature-link">
+                            Ver detalhes
+                        </a>
+
+                    </article>
+
+                <% }); %>
+
+            </section>
+
+        <% } %>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

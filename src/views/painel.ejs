@@ -1,87 +1,155 @@
 
-<%- include('partials/head', { titulo: 'Meu painel' }) %>
+<%- include('./partials/head', { titulo }) %>
 
 <body>
 
-    <%- include('partials/header') %>
+    <%- include('./partials/header') %>
 
     <main class="container dashboard">
 
-        <span class="eyebrow">ÁREA RESTRITA</span>
+        <span class="eyebrow">CASA DELLA TIRES</span>
 
-        <h1>Meu painel</h1>
+        <h1>Painel de controle</h1>
 
-        <p>Bem-vindo, <%= usuario.email %>.</p>
+        <p>Bem-vindo à sua área de gerenciamento.</p>
 
-        <span class="profile-tag">
-            <%= usuario.perfil === 'CLIENTE'
-                ? 'Cliente'
-                : 'Agente financeiro' %>
-        </span>
+        <% if (usuario.perfil === 'CLIENTE') { %>
 
-        <section class="features">
+            <span class="profile-tag">
+                Perfil: Cliente
+            </span>
 
-            <% if (usuario.perfil === 'CLIENTE') { %>
-
-                
-        <article class="feature-card">
-
-    <h2>Meu cadastro</h2>
-
-    <p>
-        Consulte e atualize os dados da sua instituição.
-    </p>
-
-    <a href="/agentes/perfil" class="feature-link">
-        Acessar cadastro
-    </a>
-
-</article>
-
-<article class="feature-card">
-
-    <h2>Gestão de automóveis</h2>
-
-    <p>
-        Gerencie os veículos cadastrados na frota.
-    </p>
-
-    <a href="/automoveis" class="feature-link">
-        Gerenciar automóveis
-    </a>
-
-</article>
-
+            <section class="features">
 
                 <article class="feature-card">
+
+                    <h2>Meu cadastro</h2>
+
+                    <p>
+                        Consulte e atualize seus dados pessoais
+                        e vínculos empregatícios.
+                    </p>
+
+                    <a href="/clientes/perfil"
+                        class="feature-link">
+                        Gerenciar cadastro
+                    </a>
+
+                </article>
+
+                <article class="feature-card">
+
                     <h2>Automóveis</h2>
-                    <p>Consulte os veículos para aluguel.</p>
+
+                    <p>
+                        Conheça os veículos disponíveis
+                        para aluguel.
+                    </p>
+
+                    <a href="/automoveis"
+                        class="feature-link">
+                        Consultar automóveis
+                    </a>
+
                 </article>
 
                 <article class="feature-card">
+
                     <h2>Meus pedidos</h2>
-                    <p>Acompanhe suas solicitações de aluguel.</p>
+
+                    <p>
+                        Solicite aluguéis, acompanhe seus pedidos
+                        e consulte suas situações.
+                    </p>
+
+                    <a href="/pedidos"
+                        class="feature-link">
+                        Gerenciar pedidos
+                    </a>
+
                 </article>
 
-            <% } else { %>
+            </section>
+
+        <% } else if (usuario.perfil === 'AGENTE') { %>
+
+            <span class="profile-tag">
+                Perfil: Agente
+            </span>
+
+            <section class="features">
 
                 <article class="feature-card">
+
+                    <h2>Meu cadastro</h2>
+
+                    <p>
+                        Consulte e atualize os dados
+                        da instituição responsável.
+                    </p>
+
+                    <a href="/agentes/perfil"
+                        class="feature-link">
+                        Gerenciar cadastro
+                    </a>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <h2>Gestão de automóveis</h2>
+
+                    <p>
+                        Cadastre, consulte e gerencie
+                        os veículos do sistema.
+                    </p>
+
+                    <a href="/automoveis"
+                        class="feature-link">
+                        Gerenciar automóveis
+                    </a>
+
+                </article>
+
+                <article class="feature-card">
+
                     <h2>Pedidos pendentes</h2>
-                    <p>Consulte solicitações aguardando análise.</p>
+
+                    <p>
+                        Consulte solicitações de aluguel
+                        aguardando análise.
+                    </p>
+
+                    <a href="/avaliacoes"
+                        class="feature-link">
+                        Avaliar pedidos
+                    </a>
+
                 </article>
 
                 <article class="feature-card">
+
                     <h2>Avaliações financeiras</h2>
-                    <p>Registre os pareceres financeiros.</p>
+
+                    <p>
+                        Consulte os pareceres financeiros
+                        registrados.
+                    </p>
+
+                    <a href="/avaliacoes/historico"
+                        class="feature-link">
+                        Consultar histórico
+                    </a>
+
                 </article>
 
-            <% } %>
+            </section>
 
-        </section>
+        <% } %>
 
     </main>
 
-    <%- include('partials/footer') %>
+    <%- include('./partials/footer') %>
 
 </body>
 </html>

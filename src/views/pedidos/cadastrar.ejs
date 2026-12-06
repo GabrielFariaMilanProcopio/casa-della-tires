@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="auth-container">
+
+        <section class="form-card form-card-wide">
+
+            <span class="eyebrow">RESERVAS</span>
+
+            <h1>Solicitar aluguel</h1>
+
+            <p>
+                Escolha o automóvel e informe o período desejado.
+                Seu pedido será encaminhado para análise.
+            </p>
+
+            <%- include('../partials/alertas') %>
+
+            <form action="/pedidos/novo" method="POST">
+
+                <%- include('../partials/formPedido') %>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

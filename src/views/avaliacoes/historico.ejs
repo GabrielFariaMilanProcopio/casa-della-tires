@@ -1,0 +1,84 @@
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container dashboard">
+
+        <span class="eyebrow">ÁREA FINANCEIRA</span>
+
+        <h1>Histórico de avaliações</h1>
+
+        <p>Consulte os pareceres financeiros registrados.</p>
+
+        <div class="hero-actions">
+
+            <a href="/avaliacoes" class="btn btn-outline">
+                Pedidos pendentes
+            </a>
+
+            <a href="/painel" class="btn btn-outline">
+                Voltar ao painel
+            </a>
+
+        </div>
+
+        <% if (avaliacoes.length === 0) { %>
+
+            <section class="data-card">
+                <p>Nenhuma avaliação registrada.</p>
+            </section>
+
+        <% } else { %>
+
+            <section class="features">
+
+                <% avaliacoes.forEach(avaliacao => { %>
+
+                    <article class="feature-card">
+
+                        <span class="profile-tag">
+                            <%= avaliacao.decisao === 'APROVADO'
+                                ? 'Aprovado'
+                                : 'Reprovado' %>
+                        </span>
+
+                        <h2>
+                            <%= avaliacao.pedidoId?.automovelId?.marca || '' %>
+                            <%= avaliacao.pedidoId?.automovelId?.modelo || '' %>
+                        </h2>
+
+                        <p>
+                            <strong>Cliente:</strong>
+                            <%= avaliacao.pedidoId?.clienteId?.nome
+                                || 'Não disponível' %>
+                        </p>
+
+                        <p>
+                            <strong>Data da avaliação:</strong>
+                            <%= avaliacao.dataAvaliacao.toLocaleDateString(
+                                'pt-BR'
+                            ) %>
+                        </p>
+
+                        <p>
+                            <strong>Justificativa:</strong>
+                            <%= avaliacao.justificativa %>
+                        </p>
+
+                    </article>
+
+                <% }); %>
+
+            </section>
+
+        <% } %>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+
+@startuml
+
+title Casa Della Tires - Casos de Uso - Sprint 3
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam actorBorderColor #009246
+skinparam usecaseBackgroundColor #F5F5F5
+skinparam usecaseBorderColor #009246
+skinparam ArrowColor #555555
+skinparam rectangleBorderColor #CE2B37
+
+actor "Usuario" as Usuario
+actor "Cliente" as Cliente
+actor "Agente" as Agente
+actor "Empresa" as Empresa
+actor "Banco" as Banco
+
+Cliente --|> Usuario
+Agente --|> Usuario
+Empresa --|> Agente
+Banco --|> Agente
+
+rectangle "Casa Della Tires - Sistema de Aluguel" {
+
+    package "Autenticacao" {
+        usecase "Cadastrar cliente" as UC01
+        usecase "Realizar login" as UC02
+        usecase "Encerrar sessao" as UC03
+        usecase "Acessar painel" as UC04
+    }
+
+    package "Gestao cadastral" {
+        usecase "Consultar proprio cadastro" as UC05
+        usecase "Editar proprio cadastro" as UC06
+        usecase "Desativar propria conta" as UC07
+        usecase "Gerenciar vinculos empregaticios" as UC08
+        usecase "Consultar rendimentos" as UC09
+    }
+
+    package "Gestao de automoveis" {
+        usecase "Consultar automoveis" as UC10
+        usecase "Cadastrar automovel" as UC11
+        usecase "Editar automovel" as UC12
+        usecase "Desativar automovel" as UC13
+        usecase "Verificar pedidos ativos" as UC14
+    }
+
+    package "Gestao de pedidos" {
+        usecase "Solicitar aluguel" as UC15
+        usecase "Consultar proprios pedidos" as UC16
+        usecase "Editar pedido" as UC17
+        usecase "Cancelar pedido" as UC18
+        usecase "Verificar disponibilidade" as UC19
+    }
+
+    package "Avaliacao financeira" {
+        usecase "Consultar pedidos pendentes" as UC20
+        usecase "Avaliar pedido" as UC21
+        usecase "Consultar historico de avaliacoes" as UC22
+        usecase "Registrar justificativa" as UC23
+        usecase "Atualizar status do pedido" as UC24
+    }
+
+    package "Gestao de contratos" {
+        usecase "Consultar contratos" as UC25
+        usecase "Executar contrato de aluguel" as UC26
+        usecase "Conceder credito" as UC27
+        usecase "Editar credito" as UC28
+        usecase "Cancelar credito" as UC29
+        usecase "Quitar credito" as UC30
+    }
+}
+
+Usuario --> UC02
+Usuario --> UC03
+Usuario --> UC04
+Usuario --> UC05
+Usuario --> UC06
+Usuario --> UC07
+Usuario --> UC10
+Usuario --> UC25
+
+Cliente --> UC01
+Cliente --> UC08
+Cliente --> UC09
+Cliente --> UC15
+Cliente --> UC16
+Cliente --> UC17
+Cliente --> UC18
+
+Agente --> UC11
+Agente --> UC12
+Agente --> UC13
+Agente --> UC20
+Agente --> UC21
+Agente --> UC22
+
+Empresa --> UC26
+
+Banco --> UC27
+Banco --> UC28
+Banco --> UC29
+Banco --> UC30
+
+UC08 ..> UC06 : <<extend>>
+UC09 ..> UC05 : <<extend>>
+
+UC13 ..> UC14 : <<include>>
+
+UC15 ..> UC19 : <<include>>
+UC17 ..> UC19 : <<include>>
+
+UC21 ..> UC23 : <<include>>
+UC21 ..> UC24 : <<include>>
+
+UC26 ..> UC24 : <<include>>
+
+note right of UC08
+    Maximo de tres empregadores.
+    Rendimentos nao negativos.
+end note
+
+note right of UC18
+    Cancelamento de pedidos
+    em analise ou aprovados.
+
+    Credito ativo associado
+    tambem e cancelado.
+end note
+
+note right of UC21
+    Aprovacao ou reprovacao.
+    A aprovacao verifica conflitos
+    de reserva.
+end note
+
+note bottom of UC25
+    Cliente: apenas contratos proprios.
+    Agente: consulta gerencial.
+end note
+
+note right of Banco
+    Somente agentes bancarios
+    gerenciam contratos de credito.
+
+    Alteracoes restritas ao
+    banco responsavel.
+end note
+
+legend bottom
+    Cadastro inicial de agentes realizado por seed.
+    Operacoes protegidas exigem autenticacao.
+    Desativacoes preservam o historico.
+endlegend
+
+@enduml

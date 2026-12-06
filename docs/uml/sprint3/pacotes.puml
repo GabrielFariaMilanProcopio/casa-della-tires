@@ -1,0 +1,183 @@
+
+@startuml
+
+title Casa Della Tires - Diagrama de Pacotes - Sprint 3
+
+top to bottom direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageBackgroundColor #F8F9FA
+skinparam packageBorderColor #009246
+skinparam ArrowColor #555555
+skinparam databaseBorderColor #CE2B37
+
+package "Casa Della Tires" {
+
+    package "src" {
+
+        package "Inicializacao" as Inicializacao {
+            artifact "server.js"
+            artifact "app.js"
+        }
+
+        package "views" as Views {
+            artifact "index.ejs"
+            artifact "painel.ejs"
+
+            package "auth"
+            package "clientes"
+            package "agentes"
+            package "automoveis"
+            package "pedidos"
+            package "avaliacoes"
+            package "contratos"
+            package "partials"
+        }
+
+        package "public" as Public {
+            artifact "css/style.css"
+        }
+
+        package "routes" as Routes {
+            artifact "authRoutes.js"
+            artifact "paginaRoutes.js"
+            artifact "clienteRoutes.js"
+            artifact "agenteRoutes.js"
+            artifact "automovelRoutes.js"
+            artifact "pedidoRoutes.js"
+            artifact "avaliacaoRoutes.js"
+            artifact "contratoRoutes.js"
+        }
+
+        package "controllers" as Controllers {
+            artifact "authController.js"
+            artifact "paginaController.js"
+            artifact "clienteController.js"
+            artifact "agenteController.js"
+            artifact "automovelController.js"
+            artifact "pedidoController.js"
+            artifact "avaliacaoController.js"
+            artifact "contratoController.js"
+            artifact "creditoController.js"
+        }
+
+        package "middlewares" as Middlewares {
+            artifact "authMiddleware.js"
+            artifact "csrfMiddleware.js"
+        }
+
+        package "validators" as Validators {
+            artifact "authValidator.js"
+            artifact "clienteValidator.js"
+            artifact "agenteValidator.js"
+            artifact "automovelValidator.js"
+            artifact "pedidoValidator.js"
+            artifact "avaliacaoValidator.js"
+            artifact "contratoValidator.js"
+        }
+
+        package "services" as Services {
+            artifact "authService.js"
+            artifact "clienteService.js"
+            artifact "agenteService.js"
+            artifact "automovelService.js"
+            artifact "pedidoService.js"
+            artifact "avaliacaoService.js"
+            artifact "contratoService.js"
+            artifact "creditoService.js"
+        }
+
+        package "constants" as Constants {
+            artifact "perfis.js"
+            artifact "tiposAgente.js"
+            artifact "tiposProprietario.js"
+            artifact "statusPedido.js"
+            artifact "decisoesAvaliacao.js"
+            artifact "statusContratoCredito.js"
+        }
+
+        package "models" as Models {
+            artifact "Usuario.js"
+            artifact "Cliente.js"
+            artifact "Agente.js"
+            artifact "Automovel.js"
+            artifact "Pedido.js"
+            artifact "AvaliacaoFinanceira.js"
+            artifact "ContratoAluguel.js"
+            artifact "ContratoCredito.js"
+        }
+
+        package "config" as Config {
+            artifact "database.js"
+            artifact "session.js"
+        }
+    }
+
+    package "scripts" as Scripts {
+        artifact "seedAgentes.js"
+    }
+
+    package "docs" as Docs {
+        package "uml" {
+            package "sprint1"
+            package "sprint2"
+            package "sprint3"
+        }
+    }
+}
+
+database "MongoDB Atlas" as MongoDB
+
+Inicializacao ..> Config
+Inicializacao ..> Routes
+Inicializacao ..> Middlewares
+Inicializacao ..> Models
+Inicializacao ..> Views
+Inicializacao ..> Public
+
+Routes ..> Middlewares
+Routes ..> Validators
+Routes ..> Controllers
+Routes ..> Constants
+
+Controllers ..> Services
+Controllers ..> Views
+
+Services ..> Models
+Services ..> Constants
+
+Validators ..> Constants
+Middlewares ..> Models
+Models ..> Constants
+
+Models ..> MongoDB
+Config ..> MongoDB
+
+Views ..> Public
+
+Scripts ..> Models
+Scripts ..> Config
+
+note right of Services
+    Regras de negocio.
+    Controle de estados.
+    Transacoes financeiras.
+    Integridade das reservas.
+end note
+
+note right of Middlewares
+    Autenticacao.
+    Autorizacao por perfil.
+    Protecao CSRF.
+end note
+
+note bottom of Views
+    Templates EJS organizados
+    por funcionalidade.
+
+    Partials reutilizaveis.
+    Sem acesso direto ao banco.
+end note
+
+@enduml

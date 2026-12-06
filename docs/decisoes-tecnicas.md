@@ -114,3 +114,70 @@ Cada cliente pode cadastrar até três vínculos empregatícios, contendo empreg
 ### Evolução da documentação
 
 Os diagramas da Sprint 1 foram preservados. A Sprint 2 apresenta a revisão dos diagramas de classes, pacotes e casos de uso, além da criação do diagrama de componentes.
+
+## Decisões técnicas — Sprint 3
+
+### Modularização dos domínios
+
+Foram implementados módulos especializados para automóveis,
+agentes, pedidos, avaliações financeiras e contratos.
+
+As regras de negócio permanecem concentradas nos serviços,
+enquanto os controllers coordenam as requisições e as views
+são responsáveis pela apresentação.
+
+### Controle de acesso
+
+Clientes possuem acesso aos próprios registros e pedidos.
+
+Agentes empresariais podem executar contratos de aluguel.
+Agentes bancários são responsáveis pelo gerenciamento de crédito.
+
+O cadastro inicial de agentes ocorre por meio de um seed
+controlado, evitando a atribuição indevida de privilégios.
+
+### Integridade dos pedidos
+
+As alterações de estado respeitam o ciclo de vida dos pedidos.
+
+Pedidos cancelados ou reprovados não podem ser executados.
+
+A aprovação financeira verifica conflitos de reserva para
+o mesmo automóvel e período.
+
+Automóveis com pedidos ativos não podem ser desativados.
+
+### Contratos de aluguel e crédito
+
+Os contratos são representados por entidades independentes,
+associadas aos respectivos pedidos.
+
+A contratação de crédito é opcional e restrita aos agentes
+bancários.
+
+O crédito pode ser atualizado, cancelado ou quitado,
+respeitando as condições de negócio implementadas.
+
+### Consistência e segurança
+
+Operações relacionadas utilizam transações do MongoDB.
+
+A aplicação utiliza proteção CSRF, validação no servidor,
+autorização por perfil e exclusão lógica de registros.
+
+### Reutilização das interfaces
+
+Os templates EJS utilizam componentes parciais reutilizáveis,
+reduzindo duplicações de formulários, alertas, cabeçalhos,
+rodapés e informações contratuais.
+
+### Documentação final
+
+Os diagramas UML foram atualizados para representar
+a implementação final, preservando as versões anteriores.
+
+Os testes realizados e as limitações conhecidas estão
+registrados em testes-validacao.md.
+
+A evolução do desenvolvimento está registrada em
+evolucao-sprints.md.

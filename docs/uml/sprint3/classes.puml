@@ -1,0 +1,254 @@
+
+@startuml
+
+title Casa Della Tires - Diagrama de Classes - Sprint 3
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classBackgroundColor #F8F9FA
+skinparam classBorderColor #009246
+skinparam classHeaderBackgroundColor #E8F5E9
+skinparam ArrowColor #555555
+skinparam enumBorderColor #CE2B37
+skinparam linetype ortho
+
+hide circle
+
+package "Usuarios" {
+
+    class Usuario <<model>> {
+        - _id: ObjectId
+        - email: String
+        - senhaHash: String
+        - perfil: PerfilUsuario
+        - ativo: Boolean
+        - createdAt: Date
+        - updatedAt: Date
+    }
+
+    class Cliente <<model>> {
+        - _id: ObjectId
+        - usuarioId: ObjectId
+        - nome: String
+        - cpf: String
+        - rg: String
+        - endereco: String
+        - profissao: String
+        - vinculosEmpregaticios: VinculoEmpregaticio[]
+        - createdAt: Date
+        - updatedAt: Date
+    }
+
+    class VinculoEmpregaticio <<embedded>> {
+        - empregador: String
+        - rendimento: Number
+    }
+
+    class Agente <<model>> {
+        - _id: ObjectId
+        - usuarioId: ObjectId
+        - nome: String
+        - cnpj: String
+        - endereco: String
+        - tipo: TipoAgente
+        - createdAt: Date
+        - updatedAt: Date
+    }
+
+    enum PerfilUsuario {
+        CLIENTE
+        AGENTE
+    }
+
+    enum TipoAgente {
+        EMPRESA
+        BANCO
+    }
+}
+
+package "Automoveis" {
+
+    class Automovel <<model>> {
+        - _id: ObjectId
+        - marca: String
+        - modelo: String
+        - ano: Number
+        - placa: String
+        - matricula: String
+        - proprietarioId: ObjectId
+        - modeloProprietario: String
+        - tipoProprietario: TipoProprietario
+        - ativo: Boolean
+        - createdAt: Date
+        - updatedAt: Date
+    }
+
+    enum TipoProprietario {
+        CLIENTE
+        EMPRESA
+        BANCO
+    }
+}
+
+package "Alugueis" {
+
+    class Pedido <<model>> {
+        - _id: ObjectId
+        - clienteId: ObjectId
+        - automovelId: ObjectId
+        - agenteId: ObjectId
+        - dataInicio: Date
+        - dataFim: Date
+        - dataCriacao: Date
+        - status: StatusPedido
+        - createdAt: Date
+        - updatedAt: Date
+    }
+
+    class ContratoAluguel <<model>> {
+        - _id: ObjectId
+        - pedidoId: ObjectId
+        - clienteId: ObjectId
+        - automovelId: ObjectId
+        - agenteId: ObjectId
+        - contratoCreditoId: ObjectId
+        - dataInicio: Date
+        - dataFim: Date
+        - dataExecucao: Date
+        - createdAt: Date
+        - updatedAt: Date
+    }
+
+    enum StatusPedido {
+        EM_ANALISE
+        APROVADO
+        REPROVADO
+        CANCELADO
+        CONTRATO_EM_EXECUCAO
+    }
+}
+
+package "Financeiro" {
+
+    class AvaliacaoFinanceira <<model>> {
+        - _id: ObjectId
+        - pedidoId: ObjectId
+        - agenteId: ObjectId
+        - decisao: DecisaoAvaliacao
+        - justificativa: String
+        - dataAvaliacao: Date
+        - createdAt: Date
+        - updatedAt: Date
+    }
+
+    enum DecisaoAvaliacao {
+        APROVADO
+        REPROVADO
+    }
+
+    class ContratoCredito <<model>> {
+        - _id: ObjectId
+        - pedidoId: ObjectId
+        - clienteId: ObjectId
+        - agenteId: ObjectId
+        - valor: Number
+        - prazoMeses: Number
+        - status: StatusContratoCredito
+        - dataContratacao: Date
+        - createdAt: Date
+        - updatedAt: Date
+    }
+
+    enum StatusContratoCredito {
+        ATIVO
+        QUITADO
+        CANCELADO
+    }
+}
+
+Usuario "1" -- "0..1" Cliente : identifica
+Usuario "1" -- "0..1" Agente : identifica
+
+Usuario ..> PerfilUsuario
+Agente ..> TipoAgente
+
+Cliente "1" *-- "0..3" VinculoEmpregaticio
+
+Cliente "0..1" -- "0..*" Automovel : proprietario
+Agente "0..1" -- "0..*" Automovel : proprietario
+
+Automovel ..> TipoProprietario
+
+Cliente "1" -- "0..*" Pedido : solicita
+Automovel "1" -- "0..*" Pedido : reservado
+Agente "0..1" -- "0..*" Pedido : responsavel
+
+Pedido ..> StatusPedido
+
+Pedido "1" -- "0..1" AvaliacaoFinanceira
+Agente "1" -- "0..*" AvaliacaoFinanceira : realiza
+
+AvaliacaoFinanceira ..> DecisaoAvaliacao
+
+Pedido "1" -- "0..1" ContratoCredito
+Cliente "1" -- "0..*" ContratoCredito
+Agente "1" -- "0..*" ContratoCredito : concede
+
+ContratoCredito ..> StatusContratoCredito
+
+Pedido "1" -- "0..1" ContratoAluguel
+Cliente "1" -- "0..*" ContratoAluguel
+Automovel "1" -- "0..*" ContratoAluguel
+Agente "1" -- "0..*" ContratoAluguel : executa
+
+ContratoCredito "0..1" -- "0..1" ContratoAluguel : financia
+
+note right of Usuario
+    Perfil CLIENTE ou AGENTE.
+    Senha protegida com bcrypt.
+    Desativacao logica.
+end note
+
+note bottom of Cliente
+    Maximo de tres vinculos.
+    CPF e e-mail fixos na edicao.
+end note
+
+note right of Automovel
+    Proprietario polimorfico:
+    Cliente ou Agente.
+
+    Pedidos ativos impedem
+    a desativacao.
+end note
+
+note bottom of Pedido
+    Edicao somente em analise.
+    Cancelamento em analise
+    ou aprovado.
+
+    Reservas aprovadas ou em
+    execucao nao podem conflitar.
+end note
+
+note bottom of ContratoCredito
+    Agente do tipo BANCO.
+    Valor e prazo validados.
+    Cancelamento e quitacao
+    preservam o historico.
+end note
+
+note bottom of ContratoAluguel
+    Agente do tipo EMPRESA.
+    Exige pedido aprovado.
+    Credito ativo opcional.
+end note
+
+legend bottom
+    Model: schema persistido pelo Mongoose.
+    Embedded: subdocumento de Cliente.
+    Enums: constantes JavaScript.
+    Operacoes de negocio implementadas nos Services.
+endlegend
+
+@enduml

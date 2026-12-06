@@ -9,6 +9,7 @@ const protegerCSRF = require('./middlewares/csrfMiddleware');
 const authRoutes = require('./routes/authRoutes');
 const paginaRoutes = require('./routes/paginaRoutes');
 const clienteRoutes = require('./routes/clienteRoutes');
+const automovelRoutes = require('./routes/automovelRoutes');
 
 function criarApp() {
     const app = express();
@@ -43,6 +44,7 @@ function criarApp() {
     app.use('/', authRoutes);
     app.use('/', paginaRoutes);
     app.use('/clientes', clienteRoutes);
+    app.use('/automoveis', automovelRoutes);
 
     app.use((req, res) => {
         res.status(404).send('Página não encontrada.');

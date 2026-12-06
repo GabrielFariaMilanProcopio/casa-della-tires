@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="auth-container">
+
+        <section class="form-card">
+
+            <span class="eyebrow">GESTAO DE FROTA</span>
+
+            <h1>Desativar automovel</h1>
+
+            <p>
+                Voce esta prestes a desativar o veiculo
+                <strong>
+                    <%= automovel.marca %>
+                    <%= automovel.modelo %>
+                </strong>.
+            </p>
+
+            <p>Placa: <%= automovel.placa %></p>
+
+            <p>
+                O veiculo deixara de aparecer na frota ativa.
+                Seu registro sera preservado.
+            </p>
+
+            <form action="/automoveis/<%= automovel._id %>/excluir"
+                method="POST">
+
+                <input type="hidden" name="_csrf"
+                    value="<%= csrfToken %>">
+
+                <div class="form-group">
+                    <label for="confirmacao">
+                        Digite DESATIVAR para confirmar
+                    </label>
+
+                    <input id="confirmacao"
+                        name="confirmacao" required>
+                </div>
+
+                <button class="btn btn-danger btn-full"
+                    type="submit">
+                    Desativar automovel
+                </button>
+
+            </form>
+
+            <a href="/automoveis" class="btn btn-outline">
+                Voltar
+            </a>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

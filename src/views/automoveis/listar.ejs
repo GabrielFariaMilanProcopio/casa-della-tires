@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container dashboard">
+
+        <span class="eyebrow">CASA DELLA TIRES</span>
+
+        <h1>Nossa frota</h1>
+
+        <p>Conheca os automoveis cadastrados no sistema.</p>
+
+        <%- include('../partials/alertas') %>
+
+        <div class="hero-actions">
+
+            <% if (usuario.perfil === 'AGENTE') { %>
+
+                <a href="/automoveis/cadastrar"
+                    class="btn btn-primary">
+                    Cadastrar automovel
+                </a>
+
+            <% } %>
+
+            <a href="/painel" class="btn btn-outline">
+                Voltar ao painel
+            </a>
+
+        </div>
+
+        <% if (automoveis.length === 0) { %>
+
+            <section class="data-card">
+                <h2>Nenhum automovel cadastrado</h2>
+                <p>A frota ainda nao possui veiculos ativos.</p>
+            </section>
+
+        <% } else { %>
+
+            <section class="features">
+
+                <% automoveis.forEach(automovel => { %>
+
+                    <article class="feature-card">
+
+                        <div class="vehicle-symbol"
+                            aria-hidden="true"></div>
+
+                        <span class="profile-tag">
+                            <%= automovel.ano %>
+                        </span>
+
+                        <h2>
+                            <%= automovel.marca %>
+                            <%= automovel.modelo %>
+                        </h2>
+
+                        <p>Placa: <%= automovel.placa %></p>
+
+                        <% if (usuario.perfil === 'AGENTE') { %>
+
+                            <p>
+                                Matricula:
+                                <%= automovel.matricula %>
+                            </p>
+
+                            <p>
+                                Proprietario:
+                                <%= automovel.proprietarioId?.nome
+                                    || 'Nao identificado' %>
+                            </p>
+
+                            <div class="hero-actions">
+
+                                <a class="btn btn-outline"
+                                    href="/automoveis/<%= automovel._id %>/editar">
+                                    Editar
+                                </a>
+
+                                <a class="btn btn-danger"
+                                    href="/automoveis/<%= automovel._id %>/excluir">
+                                    Desativar
+                                </a>
+
+                            </div>
+
+                        <% } %>
+
+                    </article>
+
+                <% }); %>
+
+            </section>
+
+        <% } %>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

@@ -6,6 +6,8 @@ const conectarBanco = require('./config/database');
 
 const Usuario = require('./models/Usuario');
 const Cliente = require('./models/Cliente');
+const Agente = require('./models/Agente');
+const Automovel = require('./models/Automovel');
 
 const PORT = process.env.PORT || 3000;
 
@@ -14,9 +16,11 @@ async function iniciarServidor() {
         await conectarBanco();
 
         await Promise.all([
-            Usuario.init(),
-            Cliente.init()
-        ]);
+          Usuario.init(),
+          Cliente.init(),
+          Agente.init(),
+          Automovel.init()
+    ]);
 
         const app = criarApp();
 

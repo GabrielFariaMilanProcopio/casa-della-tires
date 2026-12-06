@@ -2,6 +2,7 @@
 const express = require('express');
 
 const controller = require('../controllers/contratoController');
+const creditoController = require('../controllers/creditoController');
 
 const {
     exigirAutenticacao,
@@ -10,12 +11,16 @@ const {
 
 const {
     validarCredito,
-    validarExecucao
+    validarExecucao,
+    validarCancelamento,
+    validarQuitacao
 } = require('../validators/contratoValidator');
 
 const PERFIS = require('../constants/perfis');
 
 const router = express.Router();
+
+const agente = exigirPerfil(PERFIS.AGENTE);
 
 router.use(exigirAutenticacao);
 
@@ -23,26 +28,65 @@ router.get('/', controller.listar);
 
 router.get(
     '/:id/credito',
-    exigirPerfil(PERFIS.AGENTE),
+    agente,
     controller.exibirCredito
 );
 
 router.post(
     '/:id/credito',
-    exigirPerfil(PERFIS.AGENTE),
+    agente,
     validarCredito,
     controller.concederCredito
 );
 
 router.get(
+    '/:id/credito/editar',
+    agente,
+    creditoController.exibirEdicao
+);
+
+router.post(
+    '/:id/credito/editar',
+    agente,
+    validarCredito,
+    creditoController.atualizar
+);
+
+router.get(
+    '/:id/credito/cancelar',
+    agente,
+    creditoController.exibirCancelamento
+);
+
+router.post(
+    '/:id/credito/cancelar',
+    agente,
+    validarCancelamento,
+    creditoController.cancelar
+);
+
+router.get(
+    '/:id/credito/quitar',
+    agente,
+    creditoController.exibirQuitacao
+);
+
+router.post(
+    '/:id/credito/quitar',
+    agente,
+    validarQuitacao,
+    creditoController.quitar
+);
+
+router.get(
     '/:id/executar',
-    exigirPerfil(PERFIS.AGENTE),
+    agente,
     controller.exibirExecucao
 );
 
 router.post(
     '/:id/executar',
-    exigirPerfil(PERFIS.AGENTE),
+    agente,
     validarExecucao,
     controller.executar
 );

@@ -1,0 +1,61 @@
+
+<section class="data-card">
+
+    <h2>Contrato de aluguel</h2>
+
+    <% if (aluguel) { %>
+
+        <p>
+            <strong>Responsável:</strong>
+            <%= aluguel.agenteId?.nome || 'Não disponível' %>
+        </p>
+
+        <p>
+            <strong>Formalização:</strong>
+
+            <%= aluguel.dataExecucao.toLocaleDateString(
+                'pt-BR'
+            ) %>
+        </p>
+
+        <p>
+            <strong>Situação:</strong>
+            Contrato em execução
+        </p>
+
+        <p>
+            <strong>Financiamento associado:</strong>
+            <%= aluguel.contratoCreditoId ? 'Sim' : 'Não' %>
+        </p>
+
+    <% } else if (pedido.status === 'CANCELADO') { %>
+
+        <p>
+            O pedido foi cancelado.
+            Nenhum contrato de aluguel foi formalizado.
+        </p>
+
+    <% } else { %>
+
+        <p>
+            O contrato de aluguel ainda não foi formalizado.
+        </p>
+
+    <% } %>
+
+    <% if (podeExecutar) { %>
+
+        <div class="hero-actions">
+
+            <a
+                href="/contratos/<%= pedido._id %>/executar"
+                class="btn btn-primary"
+            >
+                Executar contrato
+            </a>
+
+        </div>
+
+    <% } %>
+
+</section>

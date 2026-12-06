@@ -1,3 +1,4 @@
+
 <% if (typeof erros !== 'undefined' && erros.length > 0) { %>
 
     <div class="alert alert-error" role="alert">
@@ -5,7 +6,12 @@
 
         <ul>
             <% erros.forEach(erro => { %>
-                <li><%= erro %></li>
+                <li>
+                    <%= typeof erro === 'string'
+                        ? erro
+                        : (erro?.msg || erro?.message ||
+                            'Verifique os dados informados.') %>
+                </li>
             <% }); %>
         </ul>
     </div>

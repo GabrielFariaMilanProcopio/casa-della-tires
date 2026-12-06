@@ -4,10 +4,13 @@ const mongoose = require('mongoose');
 const Pedido = require('../models/Pedido');
 const Cliente = require('../models/Cliente');
 const Automovel = require('../models/Automovel');
+const ContratoCredito = require('../models/ContratoCredito');
 
 const STATUS = require('../constants/statusPedido');
+const STATUS_CREDITO = require('../constants/statusContratoCredito');
 
 async function buscarCliente(usuarioId) {
+
     const cliente = await Cliente.findOne({ usuarioId });
 
     if (!cliente) {
@@ -18,6 +21,7 @@ async function buscarCliente(usuarioId) {
 }
 
 async function listarPorCliente(usuarioId) {
+
     const cliente = await buscarCliente(usuarioId);
 
     return Pedido.find({ clienteId: cliente._id })
@@ -27,6 +31,7 @@ async function listarPorCliente(usuarioId) {
 }
 
 async function buscarPorId(usuarioId, pedidoId) {
+
     if (!mongoose.isObjectIdOrHexString(pedidoId)) {
         return null;
     }
@@ -42,11 +47,13 @@ async function buscarPorId(usuarioId, pedidoId) {
 }
 
 async function listarAutomoveis() {
+
     return Automovel.find({ ativo: true })
         .sort({ marca: 1, modelo: 1 });
 }
 
 async function validarDisponibilidade(dados, pedidoId = null) {
+
     const automovel = await Automovel.findOne({
         _id: dados.automovelId,
         ativo: true
@@ -89,6 +96,7 @@ async function validarDisponibilidade(dados, pedidoId = null) {
 }
 
 async function cadastrar(usuarioId, dados) {
+
     const cliente = await buscarCliente(usuarioId);
 
     await validarDisponibilidade(dados);
@@ -103,6 +111,7 @@ async function cadastrar(usuarioId, dados) {
 }
 
 async function atualizar(usuarioId, pedidoId, dados) {
+
     const pedido = await buscarPorId(usuarioId, pedidoId);
 
     if (!pedido) {
@@ -138,36 +147,75 @@ async function atualizar(usuarioId, pedidoId, dados) {
 }
 
 async function cancelar(usuarioId, pedidoId) {
-    const pedido = await buscarPorId(usuarioId, pedidoId);
 
-    if (!pedido) {
+    if (!mongoose.isObjectIdOrHexString(pedidoId)) {
         return null;
     }
+
+    const cliente = await buscarCliente(usuarioId);
 
     const permitidos = [
         STATUS.EM_ANALISE,
         STATUS.APROVADO
     ];
 
-    if (!permitidos.includes(pedido.status)) {
-        throw new Error(
-            'Este pedido nao pode ser cancelado.'
-        );
-    }
+    return mongoose.connection.transaction(async sessao => {
 
-    return Pedido.findOneAndUpdate(
-        {
-            _id: pedido._id,
-            clienteId: pedido.clienteId,
-            status: { $in: permitidos }
-        },
-        {
-            $set: { status: STATUS.CANCELADO }
-        },
-        {
-            returnDocument: 'after'
+        const pedido = await Pedido.findOne({
+            _id: pedidoId,
+            clienteId: cliente._id
+        }).session(sessao);
+
+        if (!pedido) {
+            return null;
         }
-    );
+
+        if (!permitidos.includes(pedido.status)) {
+            throw new Error(
+                'Este pedido nao pode ser cancelado.'
+            );
+        }
+
+        const atualizado = await Pedido.findOneAndUpdate(
+            {
+                _id: pedido._id,
+                clienteId: cliente._id,
+                status: { $in: permitidos }
+            },
+            {
+                $set: {
+                    status: STATUS.CANCELADO
+                },
+                $inc: { __v: 1 }
+            },
+            {
+                session: sessao,
+                returnDocument: 'after'
+            }
+        );
+
+        if (!atualizado) {
+            return null;
+        }
+
+        await ContratoCredito.updateOne(
+            {
+                pedidoId: pedido._id,
+                status: STATUS_CREDITO.ATIVO
+            },
+            {
+                $set: {
+                    status: STATUS_CREDITO.CANCELADO
+                }
+            },
+            {
+                session: sessao,
+                runValidators: true
+            }
+        );
+
+        return atualizado;
+    });
 }
 
 module.exports = {

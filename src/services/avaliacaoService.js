@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 
 const Pedido = require('../models/Pedido');
 const Agente = require('../models/Agente');
+const Automovel = require('../models/Automovel');
 const AvaliacaoFinanceira = require('../models/AvaliacaoFinanceira');
 
 const STATUS = require('../constants/statusPedido');
@@ -44,6 +45,48 @@ async function buscarPedido(usuarioId, pedidoId) {
         .populate('automovelId');
 }
 
+async function validarReserva(pedido, sessao) {
+
+    // Serializa aprovacoes concorrentes do mesmo automovel.
+    const automovel = await Automovel.findOneAndUpdate(
+        {
+            _id: pedido.automovelId,
+            ativo: true
+        },
+        {
+            $inc: { __v: 1 }
+        },
+        {
+            session: sessao,
+            returnDocument: 'after',
+            timestamps: false
+        }
+    );
+
+    if (!automovel) {
+        throw new Error('Automovel indisponivel.');
+    }
+
+    const conflito = await Pedido.exists({
+        _id: { $ne: pedido._id },
+        automovelId: pedido.automovelId,
+        status: {
+            $in: [
+                STATUS.APROVADO,
+                STATUS.CONTRATO_EM_EXECUCAO
+            ]
+        },
+        dataInicio: { $lt: pedido.dataFim },
+        dataFim: { $gt: pedido.dataInicio }
+    }).session(sessao);
+
+    if (conflito) {
+        throw new Error(
+            'Automovel reservado para o periodo informado.'
+        );
+    }
+}
+
 async function avaliar(usuarioId, pedidoId, dados) {
     const agente = await buscarAgente(usuarioId);
 
@@ -69,25 +112,7 @@ async function avaliar(usuarioId, pedidoId, dados) {
         }
 
         if (dados.decisao === DECISOES.APROVADO) {
-
-            const conflito = await Pedido.exists({
-                _id: { $ne: pedido._id },
-                automovelId: pedido.automovelId,
-                status: {
-                    $in: [
-                        STATUS.APROVADO,
-                        STATUS.CONTRATO_EM_EXECUCAO
-                    ]
-                },
-                dataInicio: { $lt: pedido.dataFim },
-                dataFim: { $gt: pedido.dataInicio }
-            }).session(sessao);
-
-            if (conflito) {
-                throw new Error(
-                    'Automovel reservado para o periodo informado.'
-                );
-            }
+            await validarReserva(pedido, sessao);
         }
 
         const avaliacao = new AvaliacaoFinanceira({

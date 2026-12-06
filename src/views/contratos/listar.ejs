@@ -12,7 +12,8 @@
         <h1>Contratos</h1>
 
         <p>
-            Consulte pedidos aprovados e contratos em execução.
+            Consulte pedidos aprovados, contratos em execução
+            e históricos de crédito de pedidos cancelados.
         </p>
 
         <%- include('../partials/alertas') %>
@@ -32,8 +33,8 @@
                 <h2>Nenhum contrato disponível</h2>
 
                 <p>
-                    Não existem pedidos aprovados ou
-                    contratos em execução.
+                    Não existem pedidos ou históricos
+                    financeiros disponíveis para consulta.
                 </p>
 
             </section>
@@ -48,9 +49,13 @@
 
                         <span class="profile-tag">
 
-                            <%= pedido.status === 'APROVADO'
-                                ? 'Aprovado'
-                                : 'Contrato em execução' %>
+                            <%= ({
+                                APROVADO: 'Aprovado',
+                                CONTRATO_EM_EXECUCAO: 'Contrato em execução',
+                                CANCELADO: 'Cancelado',
+                                EM_ANALISE: 'Em análise',
+                                REPROVADO: 'Reprovado'
+                            })[pedido.status] || pedido.status %>
 
                         </span>
 
@@ -77,8 +82,18 @@
                             ) %>
                         </p>
 
-                        <a href="/contratos/<%= pedido._id %>"
-                            class="feature-link">
+                        <% if (pedido.status === 'CANCELADO') { %>
+
+                            <p>
+                                Histórico financeiro preservado.
+                            </p>
+
+                        <% } %>
+
+                        <a
+                            href="/contratos/<%= pedido._id %>"
+                            class="feature-link"
+                        >
                             Ver detalhes
                         </a>
 

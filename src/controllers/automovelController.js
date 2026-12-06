@@ -175,13 +175,40 @@ async function excluir(req, res) {
         return res.status(400).send('Confirmacao invalida.');
     }
 
-    const automovel = await service.desativar(req.params.id);
+    try {
+        const automovel = await service.desativar(
+            req.params.id
+        );
 
-    if (!automovel) {
-        return res.status(404).send('Automovel nao encontrado.');
+        if (!automovel) {
+            return res.status(404).send(
+                'Automovel nao encontrado.'
+            );
+        }
+
+        return res.redirect('/automoveis?status=excluido');
+
+    } catch (erro) {
+        if (
+            erro.message ===
+            'Automovel possui pedidos ativos e nao pode ser desativado.'
+        ) {
+            const automoveis = await service.listar();
+
+            return res.status(409).render(
+                'automoveis/listar', {
+                    titulo: 'Automóveis',
+                    automoveis,
+                    erros: [
+                        'Este automóvel possui pedidos ativos e não pode ser desativado.'
+                    ],
+                    sucesso: null
+                }
+            );
+        }
+
+        throw erro;
     }
-
-    res.redirect('/automoveis?status=excluido');
 }
 
 module.exports = {

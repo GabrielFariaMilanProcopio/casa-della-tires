@@ -1,0 +1,94 @@
+
+<section class="form-card form-card-wide">
+
+    <span class="eyebrow">
+        GESTÃO FINANCEIRA
+    </span>
+
+    <h1><%= titulo %></h1>
+
+    <p><%= descricao %></p>
+
+    <%- include('./alertas') %>
+
+    <div class="data-card">
+
+        <p>
+            <strong>Cliente:</strong>
+            <%= pedido.clienteId.nome %>
+        </p>
+
+        <p>
+            <strong>Automóvel:</strong>
+            <%= pedido.automovelId.marca %>
+            <%= pedido.automovelId.modelo %>
+        </p>
+
+        <p>
+            <strong>Valor:</strong>
+            <%= credito.valor.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }) %>
+        </p>
+
+        <p>
+            <strong>Prazo:</strong>
+            <%= credito.prazoMeses %> meses
+        </p>
+
+        <p>
+            <strong>Status atual:</strong>
+            <%= credito.status %>
+        </p>
+
+    </div>
+
+    <form
+        action="/contratos/<%= pedido._id %>/credito/<%= operacao %>"
+        method="POST"
+    >
+
+        <input
+            type="hidden"
+            name="_csrf"
+            value="<%= csrfToken %>"
+        >
+
+        <div class="form-group">
+
+            <label for="confirmacao">
+                Digite <%= palavra %> para confirmar
+            </label>
+
+            <input
+                id="confirmacao"
+                name="confirmacao"
+                type="text"
+                autocomplete="off"
+                required
+            >
+
+        </div>
+
+        <div class="hero-actions">
+
+            <button
+                type="submit"
+                class="btn <%= classeBotao %>"
+            >
+                <%= textoBotao %>
+            </button>
+
+            <a
+                href="/contratos/<%= pedido._id %>"
+                class="btn btn-outline"
+            >
+                Voltar
+            </a>
+
+        </div>
+
+    </form>
+
+</section>

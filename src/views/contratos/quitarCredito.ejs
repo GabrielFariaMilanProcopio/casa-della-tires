@@ -1,0 +1,24 @@
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container auth-container">
+
+        <%- include('../partials/confirmarCredito', {
+            titulo: 'Quitar contrato de crédito',
+            descricao: 'Confirme o encerramento administrativo do financiamento. Esta operação não altera a situação do contrato de aluguel.',
+            operacao: 'quitar',
+            palavra: 'QUITAR',
+            classeBotao: 'btn-primary',
+            textoBotao: 'Confirmar quitação'
+        }) %>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

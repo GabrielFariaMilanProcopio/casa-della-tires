@@ -7,174 +7,26 @@
 
     <main class="container dashboard">
 
-        <span class="eyebrow">GESTÃO DE CONTRATOS</span>
+        <span class="eyebrow">
+            GESTÃO DE CONTRATOS
+        </span>
 
         <h1>Detalhes do contrato</h1>
 
         <%- include('../partials/alertas') %>
 
-        <section class="data-card">
+        <%- include('../partials/resumoPedidoContrato') %>
 
-            <h2>Informações do pedido</h2>
+        <%- include('../partials/detalhesCredito') %>
 
-            <p>
-                <strong>Cliente:</strong>
-                <%= pedido.clienteId.nome %>
-            </p>
-
-            <p>
-                <strong>Automóvel:</strong>
-                <%= pedido.automovelId.marca %>
-                <%= pedido.automovelId.modelo %>
-            </p>
-
-            <p>
-                <strong>Placa:</strong>
-                <%= pedido.automovelId.placa %>
-            </p>
-
-            <p>
-                <strong>Status:</strong>
-
-                <%= pedido.status === 'APROVADO'
-                    ? 'Aprovado'
-                    : 'Contrato em execução' %>
-            </p>
-
-            <p>
-                <strong>Data inicial:</strong>
-
-                <%= pedido.dataInicio.toLocaleDateString(
-                    'pt-BR', { timeZone: 'UTC' }
-                ) %>
-            </p>
-
-            <p>
-                <strong>Data final:</strong>
-
-                <%= pedido.dataFim.toLocaleDateString(
-                    'pt-BR', { timeZone: 'UTC' }
-                ) %>
-            </p>
-
-        </section>
-
-        <section class="data-card">
-
-            <h2>Contrato de crédito</h2>
-
-            <% if (credito) { %>
-
-                <p>
-                    <strong>Instituição financeira:</strong>
-                    <%= credito.agenteId?.nome || 'Não disponível' %>
-                </p>
-
-                <p>
-                    <strong>Valor:</strong>
-
-                    <%= credito.valor.toLocaleString(
-                        'pt-BR', {
-                            style: 'currency',
-                            currency: 'BRL'
-                        }
-                    ) %>
-                </p>
-
-                <p>
-                    <strong>Prazo:</strong>
-                    <%= credito.prazoMeses %> meses
-                </p>
-
-                <p>
-                    <strong>Status:</strong>
-                    <%= credito.status %>
-                </p>
-
-                <p>
-                    <strong>Data da contratação:</strong>
-
-                    <%= credito.dataContratacao.toLocaleDateString(
-                        'pt-BR'
-                    ) %>
-                </p>
-
-            <% } else { %>
-
-                <p>Nenhum contrato de crédito associado.</p>
-
-            <% } %>
-
-            <% if (podeConcederCredito) { %>
-
-                <div class="hero-actions">
-
-                    <a href="/contratos/<%= pedido._id %>/credito"
-                        class="btn btn-primary">
-                        Conceder crédito
-                    </a>
-
-                </div>
-
-            <% } %>
-
-        </section>
-
-        <section class="data-card">
-
-            <h2>Contrato de aluguel</h2>
-
-            <% if (aluguel) { %>
-
-                <p>
-                    <strong>Responsável:</strong>
-                    <%= aluguel.agenteId?.nome || 'Não disponível' %>
-                </p>
-
-                <p>
-                    <strong>Formalização:</strong>
-
-                    <%= aluguel.dataExecucao.toLocaleDateString(
-                        'pt-BR'
-                    ) %>
-                </p>
-
-                <p>
-                    <strong>Situação:</strong>
-                    Contrato em execução
-                </p>
-
-                <p>
-                    <strong>Financiamento associado:</strong>
-                    <%= aluguel.contratoCreditoId ? 'Sim' : 'Não' %>
-                </p>
-
-            <% } else { %>
-
-                <p>
-                    O contrato de aluguel ainda não foi formalizado.
-                </p>
-
-            <% } %>
-
-            <% if (podeExecutar) { %>
-
-                <div class="hero-actions">
-
-                    <a href="/contratos/<%= pedido._id %>/executar"
-                        class="btn btn-primary">
-                        Executar contrato
-                    </a>
-
-                </div>
-
-            <% } %>
-
-        </section>
+        <%- include('../partials/detalhesAluguel') %>
 
         <div class="hero-actions">
 
-            <a href="/contratos" class="btn btn-outline">
+            <a
+                href="/contratos"
+                class="btn btn-outline"
+            >
                 Voltar
             </a>
 

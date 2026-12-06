@@ -1,8 +1,12 @@
+
 const Automovel = require('../models/Automovel');
 const Cliente = require('../models/Cliente');
 const Agente = require('../models/Agente');
 const Usuario = require('../models/Usuario');
+const Pedido = require('../models/Pedido');
 const mongoose = require('mongoose');
+
+const STATUS = require('../constants/statusPedido');
 
 async function listar() {
     return Automovel.find({ ativo: true })
@@ -93,15 +97,50 @@ async function atualizar(id, dados) {
 }
 
 async function desativar(id) {
-    const automovel = await buscarPorId(id);
-
-    if (!automovel) {
+    if (!mongoose.isObjectIdOrHexString(id)) {
         return null;
     }
 
-    automovel.ativo = false;
+    return mongoose.connection.transaction(async sessao => {
 
-    return automovel.save();
+        const automovel = await Automovel.findOneAndUpdate(
+            {
+                _id: id,
+                ativo: true
+            },
+            {
+                $set: { ativo: false },
+                $inc: { __v: 1 }
+            },
+            {
+                session: sessao,
+                returnDocument: 'after'
+            }
+        );
+
+        if (!automovel) {
+            return null;
+        }
+
+        const pedidoAtivo = await Pedido.exists({
+            automovelId: automovel._id,
+            status: {
+                $in: [
+                    STATUS.EM_ANALISE,
+                    STATUS.APROVADO,
+                    STATUS.CONTRATO_EM_EXECUCAO
+                ]
+            }
+        }).session(sessao);
+
+        if (pedidoAtivo) {
+            throw new Error(
+                'Automovel possui pedidos ativos e nao pode ser desativado.'
+            );
+        }
+
+        return automovel;
+    });
 }
 
 module.exports = {

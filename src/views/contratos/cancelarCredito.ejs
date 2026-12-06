@@ -1,0 +1,24 @@
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container auth-container">
+
+        <%- include('../partials/confirmarCredito', {
+            titulo: 'Cancelar contrato de crédito',
+            descricao: 'O crédito será cancelado e seu histórico será preservado. O pedido de aluguel continuará aprovado.',
+            operacao: 'cancelar',
+            palavra: 'CANCELAR',
+            classeBotao: 'btn-danger',
+            textoBotao: 'Confirmar cancelamento'
+        }) %>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

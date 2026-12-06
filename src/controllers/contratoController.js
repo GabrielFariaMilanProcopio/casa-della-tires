@@ -30,9 +30,12 @@ async function detalhes(req, res) {
     }
 
     const mensagens = {
-        credito: 'Contrato de credito registrado com sucesso!',
-        executado: 'Contrato de aluguel iniciado com sucesso!'
-    };
+    credito: 'Contrato de crédito registrado com sucesso!',
+    executado: 'Contrato de aluguel iniciado com sucesso!',
+    editar: 'Contrato de crédito atualizado com sucesso!',
+    cancelar: 'Contrato de crédito cancelado com sucesso!',
+    quitar: 'Contrato de crédito quitado com sucesso!'
+};
 
     res.render('contratos/detalhes', {
         titulo: 'Detalhes do contrato',
@@ -89,6 +92,7 @@ async function exibirExecucao(req, res) {
 
 function erroNegocio(erro) {
     const mensagens = [
+        'Somente agentes bancarios podem gerenciar credito.',
         'Somente agentes bancarios podem conceder credito.',
         'Somente agentes empresariais podem executar alugueis.',
         'Pedido invalido.',

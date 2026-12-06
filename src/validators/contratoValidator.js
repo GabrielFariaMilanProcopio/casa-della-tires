@@ -27,17 +27,29 @@ const validarCredito = [
 
 ];
 
-const validarExecucao = [
+function validarConfirmacao(palavra) {
 
-    body('confirmacao')
-        .equals('EXECUTAR')
-        .withMessage(
-            'Digite EXECUTAR para confirmar o contrato.'
-        )
+    return [
+        body('confirmacao')
+            .equals(palavra)
+            .withMessage(
+                `Digite ${palavra} para confirmar.`
+            )
+    ];
+}
 
-];
+const validarExecucao =
+    validarConfirmacao('EXECUTAR');
+
+const validarCancelamento =
+    validarConfirmacao('CANCELAR');
+
+const validarQuitacao =
+    validarConfirmacao('QUITAR');
 
 module.exports = {
     validarCredito,
-    validarExecucao
+    validarExecucao,
+    validarCancelamento,
+    validarQuitacao
 };

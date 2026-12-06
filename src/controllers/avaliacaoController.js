@@ -93,10 +93,12 @@ async function avaliar(req, res) {
             return res.status(409).send(erro.message);
         }
 
-        if (
-            erro.message ===
+        const errosReserva = [
+            'Automovel indisponivel.',
             'Automovel reservado para o periodo informado.'
-        ) {
+        ];
+
+        if (errosReserva.includes(erro.message)) {
             return renderizarAvaliacao(
                 req,
                 res,

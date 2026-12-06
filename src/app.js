@@ -1,33 +1,66 @@
-const express = require("express");
-const path = require("path");
-const helmet = require("helmet");
 
-const app = express();
+const express = require('express');
+const path = require('path');
+const helmet = require('helmet');
 
-// Configurações de segurança
-app.use(helmet());
+const configurarSessao = require('./config/session');
+const protegerCSRF = require('./middlewares/csrfMiddleware');
 
-// Processamento de dados
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
+const authRoutes = require('./routes/authRoutes');
+const paginaRoutes = require('./routes/paginaRoutes');
+const clienteRoutes = require('./routes/clienteRoutes');
 
-// Arquivos estáticos
-app.use(
-  express.static(path.join(__dirname, "public"))
-);
+function criarApp() {
+    const app = express();
 
-// Configuração das views
-app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "views"));
+    app.use(helmet({
+        contentSecurityPolicy: {
+            directives: {
+                upgradeInsecureRequests: null
+            }
+        }
+    }));
 
-// Rota inicial
-app.get("/", (req, res) => {
-  res.render("index");
-});
+    app.use(express.urlencoded({ extended: true }));
+    app.use(express.json());
 
-// Página não encontrada
-app.use((req, res) => {
-  res.status(404).send("Página não encontrada.");
-});
+    app.use(express.static(
+        path.join(__dirname, 'public')
+    ));
 
-module.exports = app;
+    app.set('view engine', 'ejs');
+    app.set('views', path.join(__dirname, 'views'));
+
+    app.use(configurarSessao());
+
+    app.use((req, res, next) => {
+        res.locals.usuario = req.session.usuario || null;
+        next();
+    });
+
+    app.use(protegerCSRF);
+
+    app.use('/', authRoutes);
+    app.use('/', paginaRoutes);
+    app.use('/clientes', clienteRoutes);
+
+    app.use((req, res) => {
+        res.status(404).send('Página não encontrada.');
+    });
+
+    app.use((erro, req, res, next) => {
+        console.error(erro.name, erro.code || '');
+
+        if (res.headersSent) {
+            return next(erro);
+        }
+
+        res.status(500).send(
+            'Ocorreu um erro interno no sistema.'
+        );
+    });
+
+    return app;
+}
+
+module.exports = criarApp;

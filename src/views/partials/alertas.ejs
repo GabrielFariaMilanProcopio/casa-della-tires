@@ -1,0 +1,23 @@
+<% if (typeof erros !== 'undefined' && erros.length > 0) { %>
+
+    <div class="alert alert-error" role="alert">
+        <strong>Verifique as informações:</strong>
+
+        <ul>
+            <% erros.forEach(erro => { %>
+                <li><%= erro %></li>
+            <% }); %>
+        </ul>
+    </div>
+
+<% } %>
+
+<% if (typeof sucesso !== 'undefined' && sucesso) { %>
+
+    <div class="alert alert-success" role="status">
+        <%= typeof sucesso === 'string'
+            ? sucesso
+            : 'Cadastro realizado com sucesso!' %>
+    </div>
+
+<% } %>

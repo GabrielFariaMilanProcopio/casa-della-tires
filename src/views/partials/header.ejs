@@ -1,0 +1,42 @@
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="/" class="brand">
+            <span class="brand-symbol" aria-hidden="true"></span>
+
+            <span class="brand-name">
+                Casa Della <strong>Tires</strong>
+            </span>
+        </a>
+
+        <nav class="navigation" aria-label="Menu principal">
+            <a href="/">Início</a>
+
+            <% if (typeof usuario !== 'undefined' && usuario) { %>
+
+                <a href="/painel">Meu painel</a>
+
+                <form action="/logout" method="POST">
+                    <input type="hidden" name="_csrf"
+                        value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+
+                    <button type="submit" class="btn btn-outline">
+                        Sair
+                    </button>
+                </form>
+
+            <% } else { %>
+
+                <a href="/login">Entrar</a>
+
+                <a href="/cadastro" class="btn btn-primary">
+                    Criar conta
+                </a>
+
+            <% } %>
+        </nav>
+
+    </div>
+
+    <div class="italian-stripe"></div>
+</header>

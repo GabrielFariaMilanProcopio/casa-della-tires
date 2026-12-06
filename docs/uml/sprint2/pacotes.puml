@@ -1,0 +1,127 @@
+
+@startuml
+
+title Casa Della Tires - Diagrama de Pacotes - Sprint 2
+
+top to bottom direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageBackgroundColor #F8F9FA
+skinparam packageBorderColor #009246
+skinparam ArrowColor #555555
+skinparam databaseBorderColor #CE2B37
+
+package "Casa Della Tires" {
+
+    package "Inicializacao" as Inicializacao {
+        artifact "server.js"
+        artifact "app.js"
+    }
+
+    package "Apresentacao" {
+
+        package "Views" as Views {
+            artifact "index.ejs"
+            artifact "painel.ejs"
+            package "auth"
+            package "clientes"
+            package "partials"
+        }
+
+        package "Public" as Public {
+            artifact "style.css"
+        }
+    }
+
+    package "Controle" {
+
+        package "Routes" as Routes {
+            artifact "authRoutes.js"
+            artifact "clienteRoutes.js"
+        }
+
+        package "Controllers" as Controllers {
+            artifact "authController.js"
+            artifact "clienteController.js"
+        }
+
+        package "Middlewares" as Middlewares {
+            artifact "authMiddleware.js"
+        }
+
+        package "Validators" as Validators {
+            artifact "authValidator.js"
+            artifact "clienteValidator.js"
+        }
+    }
+
+    package "Dominio" {
+
+        package "Services" as Services {
+            artifact "authService.js"
+            artifact "clienteService.js"
+        }
+
+        package "Constants" as Constants {
+            artifact "perfis.js"
+        }
+    }
+
+    package "Persistencia" {
+
+        package "Models" as Models {
+            artifact "Usuario.js"
+            artifact "Cliente.js"
+        }
+
+        package "Config" as Config {
+            artifact "database.js"
+            artifact "session.js"
+        }
+    }
+}
+
+database "MongoDB Atlas" as MongoDB
+
+Inicializacao ..> Config
+Inicializacao ..> Routes
+Inicializacao ..> Middlewares
+Inicializacao ..> Views
+Inicializacao ..> Public
+
+Routes ..> Middlewares
+Routes ..> Validators
+Routes ..> Controllers
+Routes ..> Constants
+
+Controllers ..> Services
+Controllers ..> Views
+
+Services ..> Models
+Services ..> Constants
+
+Middlewares ..> Models
+
+Models ..> MongoDB
+Config ..> MongoDB
+
+Views ..> Public
+
+note right of Services
+    Autenticacao e cadastro.
+    Atualizacao de clientes.
+    Desativacao de contas.
+end note
+
+note right of Config
+    Conexao com MongoDB Atlas.
+    Persistencia das sessoes.
+end note
+
+note bottom of Views
+    Interfaces EJS reutilizaveis.
+    Sem acesso direto ao banco.
+end note
+
+@enduml

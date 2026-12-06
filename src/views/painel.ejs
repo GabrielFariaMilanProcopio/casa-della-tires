@@ -1,0 +1,67 @@
+
+<%- include('partials/head', { titulo: 'Meu painel' }) %>
+
+<body>
+
+    <%- include('partials/header') %>
+
+    <main class="container dashboard">
+
+        <span class="eyebrow">ÁREA RESTRITA</span>
+
+        <h1>Meu painel</h1>
+
+        <p>Bem-vindo, <%= usuario.email %>.</p>
+
+        <span class="profile-tag">
+            <%= usuario.perfil === 'CLIENTE'
+                ? 'Cliente'
+                : 'Agente financeiro' %>
+        </span>
+
+        <section class="features">
+
+            <% if (usuario.perfil === 'CLIENTE') { %>
+
+                <article class="feature-card">
+                    <h2>Meu cadastro</h2>   
+
+                    <p>Gerencie seus dados pessoais e profissionais.</p>
+
+                    <a href="/clientes/perfil" class="feature-link">
+                        Acessar cadastro &rarr;
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <h2>Automóveis</h2>
+                    <p>Consulte os veículos para aluguel.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h2>Meus pedidos</h2>
+                    <p>Acompanhe suas solicitações de aluguel.</p>
+                </article>
+
+            <% } else { %>
+
+                <article class="feature-card">
+                    <h2>Pedidos pendentes</h2>
+                    <p>Consulte solicitações aguardando análise.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h2>Avaliações financeiras</h2>
+                    <p>Registre os pareceres financeiros.</p>
+                </article>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

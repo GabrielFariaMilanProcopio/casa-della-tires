@@ -1,0 +1,98 @@
+
+<%- include('../partials/head', { titulo }) %>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="container dashboard">
+
+        <span class="eyebrow">GESTÃO DE CONTRATOS</span>
+
+        <h1>Contratos</h1>
+
+        <p>
+            Consulte pedidos aprovados e contratos em execução.
+        </p>
+
+        <%- include('../partials/alertas') %>
+
+        <div class="hero-actions">
+
+            <a href="/painel" class="btn btn-outline">
+                Voltar ao painel
+            </a>
+
+        </div>
+
+        <% if (pedidos.length === 0) { %>
+
+            <section class="data-card">
+
+                <h2>Nenhum contrato disponível</h2>
+
+                <p>
+                    Não existem pedidos aprovados ou
+                    contratos em execução.
+                </p>
+
+            </section>
+
+        <% } else { %>
+
+            <section class="features">
+
+                <% pedidos.forEach(pedido => { %>
+
+                    <article class="feature-card">
+
+                        <span class="profile-tag">
+
+                            <%= pedido.status === 'APROVADO'
+                                ? 'Aprovado'
+                                : 'Contrato em execução' %>
+
+                        </span>
+
+                        <h2>
+                            <%= pedido.automovelId.marca %>
+                            <%= pedido.automovelId.modelo %>
+                        </h2>
+
+                        <p>
+                            Cliente: <%= pedido.clienteId.nome %>
+                        </p>
+
+                        <p>
+                            Início:
+                            <%= pedido.dataInicio.toLocaleDateString(
+                                'pt-BR', { timeZone: 'UTC' }
+                            ) %>
+                        </p>
+
+                        <p>
+                            Término:
+                            <%= pedido.dataFim.toLocaleDateString(
+                                'pt-BR', { timeZone: 'UTC' }
+                            ) %>
+                        </p>
+
+                        <a href="/contratos/<%= pedido._id %>"
+                            class="feature-link">
+                            Ver detalhes
+                        </a>
+
+                    </article>
+
+                <% }); %>
+
+            </section>
+
+        <% } %>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

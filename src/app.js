@@ -13,6 +13,7 @@ const automovelRoutes = require('./routes/automovelRoutes');
 const agenteRoutes = require('./routes/agenteRoutes');
 const pedidoRoutes = require('./routes/pedidoRoutes');
 const avaliacaoRoutes = require('./routes/avaliacaoRoutes');
+const contratoRoutes = require('./routes/contratoRoutes');
 
 function criarApp() {
     const app = express();
@@ -51,6 +52,7 @@ function criarApp() {
     app.use('/agentes', agenteRoutes);
     app.use('/pedidos', pedidoRoutes);
     app.use('/avaliacoes', avaliacaoRoutes);
+    app.use('/contratos', contratoRoutes);
 
     app.use((req, res) => {
         res.status(404).send('Página não encontrada.');

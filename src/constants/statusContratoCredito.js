@@ -1,0 +1,8 @@
+
+const STATUS_CONTRATO_CREDITO = Object.freeze({
+    ATIVO: 'ATIVO',
+    QUITADO: 'QUITADO',
+    CANCELADO: 'CANCELADO'
+});
+
+module.exports = STATUS_CONTRATO_CREDITO;
